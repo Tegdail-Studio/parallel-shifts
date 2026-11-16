@@ -8,6 +8,11 @@ func _process(_delta: float) -> void:
 		animated_sprite.play()
 	else:
 		animated_sprite.stop()
+		
+	if velocity.x < 0:
+		animated_sprite.flip_h = true
+	elif velocity.x > 0:
+		animated_sprite.flip_h = false
 
 func _physics_process(_delta: float) -> void:
 	velocity = Input.get_vector("move_left", "move_right", "move_up", "move_down") * speed
