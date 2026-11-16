@@ -1,37 +1,38 @@
 [gd_scene format=3 uid="uid://ba81lvddaf6de"]
 
-[ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="1_dnjla"]
+[ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="1_173x0"]
+[ext_resource type="Script" uid="uid://ekr2ejqht3sa" path="res://scripts/s_character_body_2d.gd" id="2_w3wqg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3eadt"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tory2"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x0jl3"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_evndh"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h1q25"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j31ep"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t23p"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n8jd0"]
-atlas = ExtResource("1_dnjla")
+atlas = ExtResource("1_173x0")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_m8ub5"]
@@ -66,10 +67,17 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Player" type="Node" unique_id=122216972]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ufgnm"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite")]
+script = ExtResource("2_w3wqg")
+speed = 200
+animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1019503168]
 texture_filter = 1
 position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_m8ub5")
-frame_progress = 0.6014642
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554554247]
+shape = SubResource("CapsuleShape2D_ufgnm")
