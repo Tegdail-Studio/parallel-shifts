@@ -64,10 +64,12 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 7.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ufgnm"]
+radius = 5.0
+height = 14.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("2_w3wqg")
