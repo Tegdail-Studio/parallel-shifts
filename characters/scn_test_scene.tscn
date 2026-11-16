@@ -1,10 +1,21 @@
 [gd_scene format=3 uid="uid://dw1r12lp1pcmb"]
 
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://characters/scn_player.tscn" id="1_pfh3j"]
+[ext_resource type="Texture2D" uid="uid://dbrepumymkhs6" path="res://assets/sprites/sp_temp-map.png" id="2_fvs7p"]
 
 [node name="TestScene" type="Node" unique_id=795096300]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1725003554]
+texture_filter = 1
+position = Vector2(960, 540)
+scale = Vector2(150, 80)
+texture = ExtResource("2_fvs7p")
 
 [node name="Player" parent="." unique_id=122216972 instance=ExtResource("1_pfh3j")]
 position = Vector2(960, 540)
 scale = Vector2(10, 10)
 speed = 500
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
