@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
 [ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="4_vykbs"]
+[ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
 shader = ExtResource("1_wbup1")
@@ -101,6 +102,9 @@ offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 32
 text = "Stamina: "
+
+[node name="CharacterBody2D" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
+position = Vector2(-57, -8)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
