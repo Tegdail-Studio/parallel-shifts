@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://dw1r12lp1pcmb"]
 
 [ext_resource type="Texture2D" uid="uid://qjbyhs6rstii" path="res://assets/sprites/s_tilemap_v1.png" id="1_fvs7p"]
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_hettr"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
 [ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_new_shader.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
+[ext_resource type="Material" uid="uid://drm2lea00kdtp" path="res://scenes/shifted_shadar.tres" id="6_ldcn7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vh3px"]
 shader = ExtResource("1_wbup1")
@@ -56,10 +58,10 @@ texture = ExtResource("2_8127v")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_dowcl")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
-shader = ExtResource("1_wbup1")
-
 [node name="TestScene" type="Node" unique_id=795096300]
+
+[node name="ShiftState" type="Node" parent="." unique_id=89422881]
+script = ExtResource("1_hettr")
 
 [node name="World" type="Node2D" parent="." unique_id=1522331757]
 material = SubResource("ShaderMaterial_vh3px")
@@ -78,11 +80,13 @@ tile_map_data = PackedByteArray("AAD+//3/AAAAAAAAAAACAP3/AAADAAAAAAADAAMAAAADAAA
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 instance=ExtResource("1_pfh3j")]
-material = SubResource("ShaderMaterial_vykbs")
 position = Vector2(8, -8)
 speed = 50
+shifted_shader = ExtResource("6_ldcn7")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
