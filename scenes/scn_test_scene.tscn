@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://qjbyhs6rstii" path="res://assets/sprites/s_tilemap_v1.png" id="1_fvs7p"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
-[ext_resource type="Shader" uid="uid://dg267dlm1hgr8" path="res://shaders/shd_greyscale.gdshader" id="1_wbup1"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_new_shader.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vh3px"]
