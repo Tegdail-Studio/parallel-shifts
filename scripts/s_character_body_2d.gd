@@ -10,6 +10,7 @@ func _process(_delta: float) -> void:
 		animated_sprite.stop()
 		
 	if velocity.x < 0:
+		
 		animated_sprite.flip_h = true
 	elif velocity.x > 0:
 		animated_sprite.flip_h = false
