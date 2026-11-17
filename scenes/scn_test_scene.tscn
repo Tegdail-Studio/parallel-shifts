@@ -1,15 +1,19 @@
 [gd_scene format=4 uid="uid://dw1r12lp1pcmb"]
 
 [ext_resource type="Texture2D" uid="uid://qjbyhs6rstii" path="res://assets/sprites/s_tilemap_v1.png" id="1_fvs7p"]
-[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://characters/scn_player.tscn" id="1_pfh3j"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
+[ext_resource type="Shader" uid="uid://dg267dlm1hgr8" path="res://shaders/shd_greyscale.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vh3px"]
+shader = ExtResource("1_wbup1")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8127v"]
 texture = ExtResource("1_fvs7p")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, 6, 1, 5, 2, 4, 4, 2, 6, 1, 6.5, 1, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, -8, 8, -8, 8, 0, 7, 0, 1, -1, -7, 0)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, -8, -8, 8, -8, 8, 0)
 2:0/0 = 0
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 1, -8, -8, 8, -8, 8, 8, -1, 8, -2, 7, -3, 5, -4, 4, -4, 3, -5, 2, -7, 2)
 3:0/0 = 0
@@ -52,19 +56,29 @@ texture = ExtResource("2_8127v")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_dowcl")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
+shader = ExtResource("1_wbup1")
+
 [node name="TestScene" type="Node" unique_id=795096300]
 
-[node name="FloorTiles" type="TileMapLayer" parent="." unique_id=1301081892]
+[node name="World" type="Node2D" parent="." unique_id=1522331757]
+material = SubResource("ShaderMaterial_vh3px")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1301081892]
 texture_filter = 1
+use_parent_material = true
+position = Vector2(0, 1)
 tile_map_data = PackedByteArray("AAAAAP//AAADAAMAAAAAAAAAAAADAAMAAAD//wAAAAADAAAAAAAAAAQAAAABAAMAAAD//wQAAAABAAMAAAD+/wQAAAABAAMAAAD9/wQAAAABAAMAAAD8/wQAAAABAAMAAAABAAQAAAABAAMAAAACAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAABAAMAAAD7/wQAAAAAAAMAAAD7/wMAAAAAAAIAAAD7/wIAAAAAAAIAAAD7/wEAAAAAAAEAAAD7/wAAAAAAAAEAAAD7////AAAAAAIAAAD7//7/AAAAAAEAAAD7//3/AAAAAAIAAAD7//z/AAAAAAEAAAD7//v/AAAAAAAAAAD8//v/AAABAAAAAAD9//v/AAABAAAAAAD+//v/AAABAAAAAAD///v/AAABAAAAAAAAAPv/AAABAAAAAAABAPv/AAABAAAAAAACAPv/AAABAAAAAAADAPv/AAABAAAAAAAEAPv/AAABAAAAAAAFAPv/AAACAAAAAAAFAP3/AAACAAEAAAAFAP7/AAACAAEAAAAFAPz/AAACAAIAAAAFAAAAAAACAAIAAAAFAAEAAAACAAIAAAAFAP//AAACAAEAAAAFAAMAAAACAAEAAAAFAAIAAAACAAIAAAAFAAQAAAACAAMAAAD+//7/AAABAAEAAAD+////AAADAAMAAAD/////AAADAAAAAAABAP//AAADAAEAAAABAAAAAAADAAAAAAACAAAAAAADAAAAAAACAAEAAAADAAEAAAD//wEAAAADAAAAAAD//wIAAAADAAAAAAAAAAIAAAADAAAAAAABAAIAAAADAAIAAAABAAEAAAADAAAAAAD+/wAAAAADAAEAAAD8//z/AAADAAAAAAD9//z/AAADAAAAAAD+//z/AAADAAAAAAD///z/AAADAAAAAAAAAPz/AAADAAAAAAABAPz/AAADAAAAAAACAPz/AAADAAAAAAADAPz/AAADAAAAAAAEAPz/AAADAAAAAAAEAP3/AAADAAAAAAAEAP7/AAABAAEAAAAEAP//AAADAAAAAAAEAAAAAAADAAAAAAAEAAEAAAADAAAAAAAEAAIAAAADAAAAAAAEAAMAAAADAAAAAAADAAMAAAABAAIAAAACAAMAAAADAAAAAAABAAMAAAADAAAAAAAAAAMAAAADAAAAAAD//wMAAAADAAAAAAD+/wMAAAADAAAAAAD9/wMAAAADAAAAAAD8/wMAAAADAAIAAAD8/wIAAAADAAAAAAD8/wEAAAADAAAAAAD8/wAAAAADAAAAAAD8////AAADAAAAAAD8//7/AAADAAAAAAD8//3/AAADAAAAAAD9//3/AAADAAAAAAD+//3/AAADAAAAAAD///3/AAADAAAAAAAAAP3/AAABAAIAAAABAP3/AAADAAAAAAACAP3/AAADAAAAAAADAP3/AAABAAEAAAADAP7/AAADAAAAAAACAP7/AAADAAAAAAABAP7/AAADAAAAAAAAAP7/AAADAAAAAAD///7/AAADAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAADAAEAAAADAAAAAAADAAAAAAADAAAAAAADAP//AAADAAAAAAACAP//AAADAAAAAAAAAAEAAAADAAAAAAD+/wIAAAADAAAAAAD+/wEAAAADAAAAAAD9/wEAAAADAAAAAAD9/wIAAAADAAIAAAD9/wAAAAADAAAAAAD9////AAADAAAAAAD9//7/AAADAAAAAAA=")
 tile_set = SubResource("TileSet_etpoi")
 
-[node name="ObjectTiles" type="TileMapLayer" parent="." unique_id=151103869]
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
+use_parent_material = true
 tile_map_data = PackedByteArray("AAD+//3/AAAAAAAAAAACAP3/AAADAAAAAAADAAMAAAADAAAAAAD9/wIAAAABAAAAAAABAP//AAACAAAAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 instance=ExtResource("1_pfh3j")]
+material = SubResource("ShaderMaterial_vykbs")
 position = Vector2(8, -8)
 speed = 50
 
