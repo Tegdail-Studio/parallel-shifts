@@ -20,3 +20,6 @@ func _physics_process(_delta: float) -> void:
 	velocity.limit_length(speed)
 	
 	move_and_slide()
+
+func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+	material = texture

@@ -1,8 +1,14 @@
 [gd_scene format=4 uid="uid://dw1r12lp1pcmb"]
 
 [ext_resource type="Texture2D" uid="uid://qjbyhs6rstii" path="res://assets/sprites/s_tilemap_v1.png" id="1_fvs7p"]
-[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://characters/scn_player.tscn" id="1_pfh3j"]
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_hettr"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
+[ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="4_vykbs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
+shader = ExtResource("1_wbup1")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8127v"]
 texture = ExtResource("1_fvs7p")
@@ -54,13 +60,23 @@ sources/0 = SubResource("TileSetAtlasSource_dowcl")
 
 [node name="TestScene" type="Node" unique_id=795096300]
 
-[node name="FloorTiles" type="TileMapLayer" parent="." unique_id=1301081892]
+[node name="ShiftState" type="Node" parent="." unique_id=89422881]
+script = ExtResource("1_hettr")
+shifted_shader = SubResource("ShaderMaterial_vykbs")
+
+[node name="World" type="Node2D" parent="." unique_id=1522331757]
+script = ExtResource("4_vykbs")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1301081892]
 texture_filter = 1
+use_parent_material = true
+position = Vector2(0, 1)
 tile_map_data = PackedByteArray("AAAAAP//AAADAAMAAAAAAAAAAAADAAMAAAD//wAAAAADAAAAAAAAAAQAAAABAAMAAAD//wQAAAABAAMAAAD+/wQAAAABAAMAAAD9/wQAAAABAAMAAAD8/wQAAAABAAMAAAABAAQAAAABAAMAAAACAAQAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAABAAMAAAD7/wQAAAAAAAMAAAD7/wMAAAAAAAIAAAD7/wIAAAAAAAIAAAD7/wEAAAAAAAEAAAD7/wAAAAAAAAEAAAD7////AAAAAAIAAAD7//7/AAAAAAEAAAD7//3/AAAAAAIAAAD7//z/AAAAAAEAAAD7//v/AAAAAAAAAAD8//v/AAABAAAAAAD9//v/AAABAAAAAAD+//v/AAABAAAAAAD///v/AAABAAAAAAAAAPv/AAABAAAAAAABAPv/AAABAAAAAAACAPv/AAABAAAAAAADAPv/AAABAAAAAAAEAPv/AAABAAAAAAAFAPv/AAACAAAAAAAFAP3/AAACAAEAAAAFAP7/AAACAAEAAAAFAPz/AAACAAIAAAAFAAAAAAACAAIAAAAFAAEAAAACAAIAAAAFAP//AAACAAEAAAAFAAMAAAACAAEAAAAFAAIAAAACAAIAAAAFAAQAAAACAAMAAAD+//7/AAABAAEAAAD+////AAADAAMAAAD/////AAADAAAAAAABAP//AAADAAEAAAABAAAAAAADAAAAAAACAAAAAAADAAAAAAACAAEAAAADAAEAAAD//wEAAAADAAAAAAD//wIAAAADAAAAAAAAAAIAAAADAAAAAAABAAIAAAADAAIAAAABAAEAAAADAAAAAAD+/wAAAAADAAEAAAD8//z/AAADAAAAAAD9//z/AAADAAAAAAD+//z/AAADAAAAAAD///z/AAADAAAAAAAAAPz/AAADAAAAAAABAPz/AAADAAAAAAACAPz/AAADAAAAAAADAPz/AAADAAAAAAAEAPz/AAADAAAAAAAEAP3/AAADAAAAAAAEAP7/AAABAAEAAAAEAP//AAADAAAAAAAEAAAAAAADAAAAAAAEAAEAAAADAAAAAAAEAAIAAAADAAAAAAAEAAMAAAADAAAAAAADAAMAAAABAAIAAAACAAMAAAADAAAAAAABAAMAAAADAAAAAAAAAAMAAAADAAAAAAD//wMAAAADAAAAAAD+/wMAAAADAAAAAAD9/wMAAAADAAAAAAD8/wMAAAADAAIAAAD8/wIAAAADAAAAAAD8/wEAAAADAAAAAAD8/wAAAAADAAAAAAD8////AAADAAAAAAD8//7/AAADAAAAAAD8//3/AAADAAAAAAD9//3/AAADAAAAAAD+//3/AAADAAAAAAD///3/AAADAAAAAAAAAP3/AAABAAIAAAABAP3/AAADAAAAAAACAP3/AAADAAAAAAADAP3/AAABAAEAAAADAP7/AAADAAAAAAACAP7/AAADAAAAAAABAP7/AAADAAAAAAAAAP7/AAADAAAAAAD///7/AAADAAAAAAACAAIAAAADAAAAAAADAAIAAAADAAAAAAADAAEAAAADAAAAAAADAAAAAAADAAAAAAADAP//AAADAAAAAAACAP//AAADAAAAAAAAAAEAAAADAAAAAAD+/wIAAAADAAAAAAD+/wEAAAADAAAAAAD9/wEAAAADAAAAAAD9/wIAAAADAAIAAAD9/wAAAAADAAAAAAD9////AAADAAAAAAD9//7/AAADAAAAAAA=")
 tile_set = SubResource("TileSet_etpoi")
 
-[node name="ObjectTiles" type="TileMapLayer" parent="." unique_id=151103869]
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
+use_parent_material = true
 tile_map_data = PackedByteArray("AAD+//3/AAAAAAAAAAACAP3/AAADAAAAAAADAAMAAAADAAAAAAD9/wIAAAABAAAAAAABAP//AAACAAAAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
@@ -72,3 +88,6 @@ speed = 50
 zoom = Vector2(10, 10)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
