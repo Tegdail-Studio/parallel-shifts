@@ -3,10 +3,6 @@ extends CharacterBody2D
 @export var speed: int
 @export var animated_sprite: AnimatedSprite2D
 
-@export_group("Shaders")
-@export var not_shifted_shader: ShaderMaterial
-@export var shifted_shader: ShaderMaterial
-
 func _process(_delta: float) -> void:
 	if velocity.length() > 0:
 		animated_sprite.play()
@@ -25,11 +21,5 @@ func _physics_process(_delta: float) -> void:
 	
 	move_and_slide()
 
-func _on_shift_state_shift(shifted_status: Variant) -> void:
-	#this function should be global
-	ShiftState.shift_state()
-	#above is an example of how this would be called
-	if shifted_status == true:
-		material = shifted_shader
-	else:
-		material = not_shifted_shader
+func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+	material = texture

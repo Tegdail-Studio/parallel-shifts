@@ -1,6 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://drm2lea00kdtp"]
-
-[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_new_shader.gdshader" id="1_nfyp2"]
-
-[resource]
-shader = ExtResource("1_nfyp2")

@@ -3,12 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://qjbyhs6rstii" path="res://assets/sprites/s_tilemap_v1.png" id="1_fvs7p"]
 [ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_hettr"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
-[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_new_shader.gdshader" id="1_wbup1"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
-[ext_resource type="Material" uid="uid://drm2lea00kdtp" path="res://scenes/shifted_shadar.tres" id="6_ldcn7"]
+[ext_resource type="Shader" uid="uid://dg267dlm1hgr8" path="res://shaders/shd_greyscale.gdshader" id="2_hettr"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vh3px"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ldcn7"]
+shader = ExtResource("2_hettr")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
 shader = ExtResource("1_wbup1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
+shader = ExtResource("2_hettr")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8127v"]
 texture = ExtResource("1_fvs7p")
@@ -62,9 +68,11 @@ sources/0 = SubResource("TileSetAtlasSource_dowcl")
 
 [node name="ShiftState" type="Node" parent="." unique_id=89422881]
 script = ExtResource("1_hettr")
+not_shifted_shader = SubResource("ShaderMaterial_ldcn7")
+shifted_shader = SubResource("ShaderMaterial_vykbs")
 
 [node name="World" type="Node2D" parent="." unique_id=1522331757]
-material = SubResource("ShaderMaterial_vh3px")
+material = SubResource("ShaderMaterial_xvt70")
 
 [node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1301081892]
 texture_filter = 1
@@ -82,7 +90,6 @@ tile_set = SubResource("TileSet_vkpk0")
 [node name="Player" parent="." unique_id=122216972 instance=ExtResource("1_pfh3j")]
 position = Vector2(8, -8)
 speed = 50
-shifted_shader = ExtResource("6_ldcn7")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)

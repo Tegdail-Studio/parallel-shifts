@@ -2,16 +2,16 @@ extends Node
 
 @export var shifted: bool
 
-signal shift(shifted_status)
+@export var not_shifted_shader: ShaderMaterial
+@export var shifted_shader: ShaderMaterial
+
+signal shift(texture: ShaderMaterial)
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("shift"):
 		if shifted == false:
 			shifted = true
+			shift.emit(shifted_shader)
 		else:
 			shifted = false
-		shift.emit(shifted)
-
-func shift_state():
-	#the code in this function is just to test bc im to tired to finish this rn
-	print("penis")
+			shift.emit(not_shifted_shader)
