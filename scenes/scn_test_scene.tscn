@@ -5,17 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_pfh3j"]
 [ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="1_wbup1"]
 [ext_resource type="Texture2D" uid="uid://csajhhajdeoa" path="res://assets/sprites/s_object_tiles_v1.png" id="2_8127v"]
-[ext_resource type="Shader" uid="uid://dg267dlm1hgr8" path="res://shaders/shd_greyscale.gdshader" id="2_hettr"]
 [ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="4_vykbs"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ldcn7"]
-shader = ExtResource("2_hettr")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vykbs"]
 shader = ExtResource("1_wbup1")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
-shader = ExtResource("2_hettr")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8127v"]
 texture = ExtResource("1_fvs7p")
@@ -69,11 +62,9 @@ sources/0 = SubResource("TileSetAtlasSource_dowcl")
 
 [node name="ShiftState" type="Node" parent="." unique_id=89422881]
 script = ExtResource("1_hettr")
-not_shifted_shader = SubResource("ShaderMaterial_ldcn7")
 shifted_shader = SubResource("ShaderMaterial_vykbs")
 
 [node name="World" type="Node2D" parent="." unique_id=1522331757]
-material = SubResource("ShaderMaterial_xvt70")
 script = ExtResource("4_vykbs")
 
 [node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1301081892]
