@@ -80,14 +80,24 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAD+//3/AAAAAAAAAAACAP3/AAADAAAAAAADAAMAAAADAAAAAAD9/wIAAAABAAAAAAABAP//AAACAAAAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
-[node name="Player" parent="." unique_id=122216972 instance=ExtResource("1_pfh3j")]
+[node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
 position = Vector2(8, -8)
 speed = 50
+sprint_speed = 200
+stamina_bar = NodePath("../CanvasLayer/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=463325711]
+
+[node name="StaminaBar" type="Label" parent="CanvasLayer" unique_id=116702301]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
