@@ -26,17 +26,19 @@ func _process(_delta: float) -> void:
 		animated_sprite.flip_h = false
 
 func _physics_process(_delta: float) -> void:
+	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	input_vector.limit_length(1.0)
+	
 	#this sprint system needs movement detection and the things that affect stamina need to be variables
 	var current_speed := speed
-	if Input.is_action_pressed("sprint") and stamina > 0:
+	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:
 		current_speed = sprint_speed
 		stamina = stamina - 10 * _delta
 	elif stamina < 100:
 		stamina = stamina + 5 * _delta
 	stamina_bar.text = stamina_bar_original_text + str(int(stamina))
 	
-	velocity = Input.get_vector("move_left", "move_right", "move_up", "move_down") * current_speed
-	velocity.limit_length(current_speed)
+	velocity = input_vector * current_speed
 	
 	move_and_slide()
 
