@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 @export var speed: int
 @export var sprint_speed: int
+@export var max_stamina: float = 100.0
+@export var stamina_drain_per_second: float
+@export var stamina_regen_per_second: float
 
 @export_group("Connected Nodes")
 @export var animated_sprite: AnimatedSprite2D
@@ -25,7 +28,7 @@ func _process(_delta: float) -> void:
 	elif velocity.x > 0:
 		animated_sprite.flip_h = false
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	input_vector.limit_length(1.0)
 	
@@ -33,9 +36,9 @@ func _physics_process(_delta: float) -> void:
 	var current_speed := speed
 	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:
 		current_speed = sprint_speed
-		stamina = stamina - 10 * _delta
-	elif stamina < 100:
-		stamina = stamina + 5 * _delta
+		stamina = stamina - stamina_drain_per_second * delta
+	elif stamina < max_stamina:
+		stamina = stamina + stamina_regen_per_second * delta
 	stamina_bar.text = stamina_bar_original_text + str(int(stamina))
 	
 	velocity = input_vector * current_speed
