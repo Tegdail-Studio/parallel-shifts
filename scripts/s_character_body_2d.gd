@@ -9,6 +9,8 @@ extends CharacterBody2D
 @export_group("Connected Nodes")
 @export var animated_sprite: AnimatedSprite2D
 @export var stamina_bar: Label
+#connect next variable to timer and make the timer settings accessable from player
+@export var stamina_regen_cooldown: Timer
 
 var stamina_bar_original_text: String
 var stamina: float = 100.0
