@@ -71,9 +71,10 @@ animations = [{
 radius = 6.5
 height = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite")]
+[node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite", "stamina_regen_cooldown_timer")]
 script = ExtResource("2_w3wqg")
 animated_sprite = NodePath("AnimatedSprite2D")
+stamina_regen_cooldown_timer = NodePath("StaminaRegenCooldown")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1019503168]
 texture_filter = 1
@@ -85,3 +86,4 @@ sprite_frames = SubResource("SpriteFrames_m8ub5")
 shape = SubResource("CapsuleShape2D_ufgnm")
 
 [node name="StaminaRegenCooldown" type="Timer" parent="." unique_id=522782627]
+one_shot = true

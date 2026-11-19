@@ -83,9 +83,10 @@ tile_set = SubResource("TileSet_vkpk0")
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
 position = Vector2(8, -8)
 speed = 50
-sprint_speed = 200
+sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
 stamina_bar = NodePath("../CanvasLayer/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
