@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="4_vykbs"]
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
+[ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -72,6 +73,27 @@ texture = ExtResource("2_hettr")
 0:1/0 = 0
 4:0/size_in_atlas = Vector2i(1, 2)
 4:0/0 = 0
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 5, -6, 5, 8, -8, 8)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 5, -8, 5, 8, -8, 8)
+0:3/size_in_atlas = Vector2i(3, 2)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
+3:3/size_in_atlas = Vector2i(3, 2)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
+6:3/size_in_atlas = Vector2i(3, 2)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
 
 [sub_resource type="TileSet" id="TileSet_vkpk0"]
 physics_layer_0/collision_layer = 1
@@ -95,7 +117,7 @@ tile_set = SubResource("TileSet_etpoi")
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD///3/AQABAAAAAAABAAEAAQACAAAAAAABAP7/AQADAAAAAAD+/wIAAQADAAAAAAD7/wEAAQABAAIAAAD7/wYAAQAAAAIAAAD9////AQAAAAAAAAD8//z/AQACAAEAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAAEAPv/AQAEAAAAAAD9/wQAAQAAAAEAAAAFAP7/AQADAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD+/wIAAQADAAAAAAAFAP7/AQADAAEAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAAEAPv/AQAEAAAAAAD9/wQAAQAAAAEAAAABAP//AQACAAAAAAD7/wEAAQAAAAAAAAD8//v/AQAAAAMAAAD7//3/AQABAAIAAAAAAPv/AQAHAAAAAAAAAPz/AQAHAAEAAAABAPv/AQAIAAAAAAACAPv/AQAJAAAAAAACAPz/AQAJAAEAAAABAPz/AQAIAAEAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
@@ -125,6 +147,9 @@ position = Vector2(-57, -8)
 
 [node name="Alan" parent="." unique_id=31040471 instance=ExtResource("5_alan")]
 position = Vector2(58, 15)
+
+[node name="CableBox" parent="." unique_id=400269080 instance=ExtResource("6_cable")]
+position = Vector2(24, -48)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
