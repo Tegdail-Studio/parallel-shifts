@@ -1,7 +1,5 @@
 extends CharacterBody2D
 
-## Matt wanders around: walks in a random direction for a bit, stops, repeats.
-
 @export var speed: float = 40.0
 @export var walk_time_range: Vector2 = Vector2(1.0, 3.5) ## min/max seconds spent walking
 @export var idle_time_range: Vector2 = Vector2(0.5, 3.0) ## min/max seconds spent standing still
