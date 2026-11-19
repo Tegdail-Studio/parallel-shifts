@@ -63,3 +63,5 @@ func _find_interact_target() -> Node2D:
 		best = npc
 		best_dist = dist
 	return best
+func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+	material = texture
