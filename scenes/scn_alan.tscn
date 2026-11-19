@@ -31,6 +31,8 @@ conversation_portrait = ExtResource("5_portrait")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1669306389]
 texture_filter = 1
+use_parent_material = true
+position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_alan")
 animation = &"idle"
 
