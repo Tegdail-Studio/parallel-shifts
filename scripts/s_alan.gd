@@ -46,3 +46,7 @@ func end_conversation() -> void:
 	DialogueUI.close()
 	print("%s: conversation ended" % npc_name)
 	conversation_ended.emit(self)
+
+
+func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+	material = texture

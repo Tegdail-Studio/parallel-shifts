@@ -52,3 +52,7 @@ func _start_idle() -> void:
 	_walking = false
 	_direction = Vector2.ZERO
 	_timer = randf_range(idle_time_range.x, idle_time_range.y)
+
+
+func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+	material = texture
