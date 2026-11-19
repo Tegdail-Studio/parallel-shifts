@@ -81,7 +81,6 @@ sources/1 = SubResource("TileSetAtlasSource_vykbs")
 
 [node name="ShiftState" type="Node" parent="." unique_id=89422881]
 script = ExtResource("1_vykbs")
-shifted = true
 shifted_shader = SubResource("ShaderMaterial_xvt70")
 
 [node name="World" type="Node2D" parent="." unique_id=1522331757]
