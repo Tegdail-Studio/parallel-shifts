@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
-[ext_resource type="Texture2D" uid="uid://o3b141wnpf6s" path="res://assets/tilesets/ts_walls_buildings.png" id="6_yv1nw"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="7_ofklw"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/show_on_start.gd" id="7_yv1nw"]
+[ext_resource type="Texture2D" uid="uid://o3b141wnpf6s" path="res://assets/tilesets/ts_walls_buildings.png" id="6_yv1nw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -20,7 +22,7 @@ texture = ExtResource("1_hettr")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -0.17985725, 6, 1, 5, 2, 4, 4, 1.9874048, 5.962777, 1, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, 7, 0, 1, -1, -3, -1, -7, 0, -8, 0)
 2:0/0 = 0
 2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -1, 8, -2, 7, -4, 4, -7.0630097, 1.9369903, -8, 1)
 3:0/0 = 0
@@ -106,9 +108,9 @@ texture = ExtResource("2_hettr")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, -7, -4, -5, -5, -3, -7, 4, -7, 8, -3, 8, 7, 7, 8, -7, 8, -8, 7)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 7, 6, 8, -6, 8, -6, 7, -8, 5)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 8, -6, 8, -8, 5)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 7, 6, 8, -6, 8, -6, 7, -8, 5)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 8, -6, 8, -8, 5)
 3:0/0 = 0
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 1, 6, 1, 7, 2, 8, 4, 8, 6, 7, 7, 6, 8, -7, 8, -8, 7, -8, 2)
 5:0/next_alternative_id = 3
@@ -124,19 +126,33 @@ texture = ExtResource("2_hettr")
 0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3, -8, 3, -8, 5, -7, 7, -5, 8, -2, 8, 0, 7, 6, 6, 7, 4, 8, -4, 8, -6, 7, -7, 6, -8, 0, -8, -2, -7, -5, -5, -7)
 1:2/0 = 0
 1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -7, 6, -7, 6, 8, -6, 8)
-0:1/size_in_atlas = Vector2i(2, 1)
-0:1/0 = 0
 4:0/size_in_atlas = Vector2i(1, 2)
 4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 8, -6, 8, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6, 5, -6, 5, 8, -8, 8)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 5, -8, 5, 8, -8, 8)
 0:3/size_in_atlas = Vector2i(3, 2)
 0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -4, -18, -5, 5, -5, 6, -4, 6, -1, 13, -1, 16, 2, 18, 6, 18, 12, 17, 13, 13, 13, 13, 14, 11, 16, 8, 16, 5, 13, -5, 13, -8, 16, -11, 16, -13, 14, -13, 13, -16, 13, -17, 12, -19, 7)
 3:3/size_in_atlas = Vector2i(3, 2)
 3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -4, -18, -5, 5, -5, 6, -4, 6, -1, 13, -1, 16, 2, 18, 6, 18, 12, 17, 13, 13, 13, 13, 14, 11, 16, 8, 16, 5, 13, -5, 13, -8, 16, -11, 16, -13, 14, -13, 13, -16, 13, -17, 12, -19, 7)
 6:3/size_in_atlas = Vector2i(3, 2)
 6:3/0 = 0
-6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -5, 6, -5, 6, -1, 13, -1, 16, 1.5, 18, 6, 18, 13, 13, 13, 13, 16, -13, 16, -13, 13, -17, 13, -19, 11.5)
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19, -4, -18, -5, 5, -5, 6, -4, 6, -1, 13, -1, 16, 2, 18, 6, 18, 12, 17, 13, 13, 13, 13, 14, 11, 16, 8, 16, 5, 13, -5, 13, -8, 16, -11, 16, -13, 14, -13, 13, -16, 13, -17, 12, -19, 7)
+0:1/size_in_atlas = Vector2i(2, 1)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(-8, 0)
 
 [sub_resource type="TileSet" id="TileSet_vkpk0"]
 physics_layer_0/collision_layer = 1
@@ -165,7 +181,7 @@ tile_set = SubResource("TileSet_m0imb")
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD+/wIAAQADAAAAAAAFAP7/AQADAAEAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAD9/wQAAQAAAAEAAAABAP//AQACAAAAAAD8/wEAAQAAAAAAAAD8//z/AQAAAAMAAAADAP3/AQAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD+/wIAAQADAAAAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAABAP//AQACAAAAAAD7/wEAAQAAAAAAAAD8//v/AQAAAAMAAAD7//3/AQABAAIAAAAAAPv/AQAHAAAAAAAAAPz/AQAHAAEAAAABAPv/AQAIAAAAAAACAPv/AQAJAAAAAAACAPz/AQAJAAEAAAABAPz/AQAIAAEAAAAEAPz/AQAEAAAAAAD9/wQAAQAAAAEAAAAFAP7/AQADAAEAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
@@ -175,7 +191,7 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
-stamina_bar = NodePath("../CanvasLayer/StaminaBar")
+stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)
@@ -186,13 +202,16 @@ limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=463325711]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=463325711]
 
-[node name="StaminaBar" type="Label" parent="CanvasLayer" unique_id=116702301]
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=116702301]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("7_ofklw")
 theme_override_font_sizes/font_size = 32
 text = "Stamina: "
+script = ExtResource("7_yv1nw")
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
 position = Vector2(-71, 24)

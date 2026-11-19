@@ -14,6 +14,7 @@ const TAIL_TIP_FROM_BOTTOM := 3
 
 
 func _ready() -> void:
+	show()
 	icon.texture = icon_texture
 	bubble.minimum_size_changed.connect(bubble.reset_size)
 	bubble.resized.connect(_reposition)
