@@ -28,6 +28,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input_vector != Vector2.ZERO:
+		facing = input_vector.normalized()
 	input_vector.limit_length(1.0)
 	
 	if input_vector.length() > 0:

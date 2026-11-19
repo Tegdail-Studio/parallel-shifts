@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dvh4ih1ar3p0j"]
+
+[ext_resource type="Script" uid="uid://jwa7uch88n46" path="res://scripts/s_truck_fuel.gd" id="1_truck"]
+[ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="2_bubble"]
+[ext_resource type="Texture2D" uid="uid://cywg2uuwwq6u3" path="res://assets/sprites/s_jerry_can.png" id="3_jerry"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_font"]
+
+[node name="TruckFuel" type="Node2D" unique_id=179799494]
+script = ExtResource("1_truck")
+
+[node name="ActivityBubble" parent="." unique_id=928529837 instance=ExtResource("2_bubble")]
+position = Vector2(0, -16)
+icon_texture = ExtResource("3_jerry")
+
+[node name="TextAnchor" type="Node2D" parent="." unique_id=629073826]
+z_index = 11
+position = Vector2(0, -50)
+scale = Vector2(0.1, 0.1)
+
+[node name="CountdownLabel" type="Label" parent="TextAnchor" unique_id=2114189170]
+offset_left = -400.0
+offset_top = 619.99994
+offset_right = 400.0
+offset_bottom = 679.99994
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 32
+text = "Fueling: 10 seconds remaining"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="FuelTimer" type="Timer" parent="." unique_id=938223729]
+one_shot = true
