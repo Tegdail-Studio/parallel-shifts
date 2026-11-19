@@ -175,6 +175,7 @@ tile_set = SubResource("TileSet_etpoi")
 
 [node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=982858328]
 texture_filter = 1
+use_parent_material = true
 tile_map_data = PackedByteArray("AAAAAPz/AAAEAAAAAAABAPz/AAAEAAAAAAACAPz/AAAEAAAAAAADAPz/AAAEAAAAAAAAAP3/AAAEAAAAAAABAP3/AAAEAAAAAAACAP3/AAAEAAAAAAADAP3/AAAEAAAAAAA=")
 tile_set = SubResource("TileSet_m0imb")
 
