@@ -16,6 +16,7 @@ signal fueled(truck: Node)
 
 var is_fueling: bool = false
 var is_fueled: bool = false
+var _fueling_player: Node2D = null
 
 
 func _ready() -> void:
@@ -35,6 +36,10 @@ func interact(player: Node2D) -> void:
 	if is_fueling or is_fueled:
 		return
 	start_fueling()
+	# Hold the player in place until fueling is done.
+	if "fueling_at" in player:
+		player.fueling_at = self
+		_fueling_player = player
 
 
 func start_fueling() -> void:
@@ -61,5 +66,8 @@ func _on_fuel_timer_timeout() -> void:
 	set_process(false)
 	countdown_label.hide()
 	activity_bubble.hide()
+	if _fueling_player and _fueling_player.fueling_at == self:
+		_fueling_player.fueling_at = null
+	_fueling_player = null
 	print("Truck: fueled")
 	fueled.emit(self)

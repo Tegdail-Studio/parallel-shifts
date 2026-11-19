@@ -14,6 +14,8 @@ extends CharacterBody2D
 var facing: Vector2 = Vector2.RIGHT
 ## The NPC the player is currently talking to, if any. Movement is locked while set.
 var talking_to: Node2D = null
+## The truck the player is currently fueling, if any. Movement is locked while set.
+var fueling_at: Node2D = null
 
 @export_group("Connected Nodes")
 @export var animated_sprite: AnimatedSprite2D
@@ -28,6 +30,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if is_movement_locked():
+		input_vector = Vector2.ZERO
 	if input_vector != Vector2.ZERO:
 		facing = input_vector.normalized()
 	input_vector.limit_length(1.0)
@@ -55,12 +59,19 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+## True while talking to an NPC, using the cable box, or fueling a truck.
+func is_movement_locked() -> bool:
+	return talking_to != null or fueling_at != null
+
+
 func _on_shift_state_shift(texture: ShaderMaterial) -> void:
 	material = texture
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
-		if talking_to:
+		if fueling_at:
+			pass # can't interact with anything else until fueling is done
+		elif talking_to:
 			talking_to.interact(self)
 			talking_to = null
 		else:
