@@ -51,8 +51,15 @@ func _physics_process(delta: float) -> void:
 		current_speed = sprint_speed
 		stamina = stamina - stamina_drain_per_second * delta
 		stamina_regen_cooldown_timer.start(stamina_regen_cooldown)
+		
+		animated_sprite.animation = "running"
 	elif stamina < max_stamina and stamina_regen_cooldown_timer.time_left == 0:
 		stamina = stamina + stamina_regen_per_second * delta
+		
+		animated_sprite.animation = "walking"
+	else:
+		animated_sprite.animation = "walking"
+	
 	stamina_bar.text = stamina_bar_original_text + str(int(stamina))
 	
 	velocity = input_vector * current_speed
