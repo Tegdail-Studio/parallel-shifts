@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="4_vykbs"]
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
+[ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -146,6 +147,9 @@ position = Vector2(-57, -8)
 
 [node name="Alan" parent="." unique_id=31040471 instance=ExtResource("5_alan")]
 position = Vector2(58, 15)
+
+[node name="CableBox" parent="." unique_id=400269080 instance=ExtResource("6_cable")]
+position = Vector2(24, -48)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
