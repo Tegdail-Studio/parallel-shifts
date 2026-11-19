@@ -56,7 +56,6 @@ func _physics_process(delta: float) -> void:
 	velocity = input_vector * current_speed
 	
 	move_and_slide()
-	print(stamina_regen_cooldown_timer.time_left)
 
 func _on_shift_state_shift(texture: ShaderMaterial) -> void:
 	material = texture

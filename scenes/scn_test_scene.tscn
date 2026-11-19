@@ -50,9 +50,9 @@ texture = ExtResource("2_hettr")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3, -7, -4, -5, -5, -3, -7, 4, -7, 8, -3, 8, 7, 7, 8, -7, 8, -8, 7)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 7, 6, 8, -6, 8, -6, 7, -8, 5)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 8, -6, 8, -8, 5)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 7, 6, 8, -6, 8, -6, 7, -8, 5)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, -7, -6, 7, -6, 8, -5, 8, 5, 6, 8, -6, 8, -8, 5)
 3:0/0 = 0
 3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 1, 6, 1, 7, 2, 8, 4, 8, 6, 7, 7, 6, 8, -7, 8, -8, 7, -8, 2)
 5:0/next_alternative_id = 3
@@ -81,7 +81,6 @@ sources/1 = SubResource("TileSetAtlasSource_vykbs")
 
 [node name="ShiftState" type="Node" parent="." unique_id=89422881]
 script = ExtResource("1_vykbs")
-shifted = true
 shifted_shader = SubResource("ShaderMaterial_xvt70")
 
 [node name="World" type="Node2D" parent="." unique_id=1522331757]
@@ -96,7 +95,7 @@ tile_set = SubResource("TileSet_etpoi")
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD///3/AQABAAAAAAABAAEAAQACAAAAAAABAP7/AQADAAAAAAD+/wIAAQADAAAAAAD7/wEAAQABAAIAAAD7/wYAAQAAAAIAAAD9////AQAAAAAAAAD8//z/AQACAAEAAAAFAP7/AQADAAEAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAAEAPv/AQAEAAAAAAD9/wQAAQAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD///3/AQABAAAAAAABAAEAAQACAAAAAAABAP7/AQADAAAAAAD+/wIAAQADAAAAAAD7/wEAAQABAAIAAAD7/wYAAQAAAAIAAAD9////AQAAAAAAAAD8//z/AQACAAEAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAAEAPv/AQAEAAAAAAD9/wQAAQAAAAEAAAAFAP7/AQADAAEAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
