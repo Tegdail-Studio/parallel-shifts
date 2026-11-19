@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck3yhiauippnv"
-path="res://.godot/imported/s_alan_Conversation-Welding.png-199ec48c57c46df5689a00f39c1a91f5.ctex"
+uid="uid://bvnskfy35qy8c"
+path="res://.godot/imported/sp_wires.png-e69763cdb35f6dec2c2d93e548f72efd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/s_alan_Conversation-Welding.png"
-dest_files=["res://.godot/imported/s_alan_Conversation-Welding.png-199ec48c57c46df5689a00f39c1a91f5.ctex"]
+source_file="res://assets/sprites/sp_wires.png"
+dest_files=["res://.godot/imported/sp_wires.png-e69763cdb35f6dec2c2d93e548f72efd.ctex"]
 
 [params]
 

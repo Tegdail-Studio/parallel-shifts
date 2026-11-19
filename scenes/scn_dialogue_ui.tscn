@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bq3dlgui8w2ne"]
 
 [ext_resource type="Script" uid="uid://4k4six44d4rd" path="res://scripts/s_dialogue_ui.gd" id="1_ui"]
-[ext_resource type="Texture2D" uid="uid://c6fy2olapr41i" path="res://assets/sprites/s_textbox.png" id="2_textbox"]
+[ext_resource type="Texture2D" uid="uid://c6fy2olapr41i" path="res://assets/sprites/sp_textbox.png" id="2_textbox"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="3_nm6py"]
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=1602278438]

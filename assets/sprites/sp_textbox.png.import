@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc0m404cqum7r"
-path="res://.godot/imported/s_welderMask.png-6964ab4e8b87d8a329dfbc956779e7f1.ctex"
+uid="uid://c6fy2olapr41i"
+path="res://.godot/imported/sp_textbox.png-fa7e7521416d7c456dda2f5fc37fcb96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/s_welderMask.png"
-dest_files=["res://.godot/imported/s_welderMask.png-6964ab4e8b87d8a329dfbc956779e7f1.ctex"]
+source_file="res://assets/sprites/sp_textbox.png"
+dest_files=["res://.godot/imported/sp_textbox.png-fa7e7521416d7c456dda2f5fc37fcb96.ctex"]
 
 [params]
 

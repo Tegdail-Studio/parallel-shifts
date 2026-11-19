@@ -12,7 +12,7 @@ const WIRE_COLORS: Array[Color] = [Color("dae1e5"), Color("d80808"), Color("2863
 const WIRE_THICKNESS := 3 # in sprite pixels
 const WIRE_HALF := 1 # pixels either side of the wire's centre line
 
-@export var texture: Texture2D = preload("res://assets/sprites/s_cable_box.png")
+@export var texture: Texture2D = preload("res://assets/sprites/sp_cable_box.png")
 
 # right_order[row] = index into WIRE_COLORS shown on that right-hand terminal.
 var right_order: Array[int] = []

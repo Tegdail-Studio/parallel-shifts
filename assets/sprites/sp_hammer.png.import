@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh7lsltk7j3mq"
-path="res://.godot/imported/s_cable_box.png-bd7069744cc8c6d19f4a4eb18d566c18.ctex"
+uid="uid://nldl754u0srx"
+path="res://.godot/imported/sp_hammer.png-dbf48e54218d5c0207cb35997cbd4658.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/s_cable_box.png"
-dest_files=["res://.godot/imported/s_cable_box.png-bd7069744cc8c6d19f4a4eb18d566c18.ctex"]
+source_file="res://assets/sprites/sp_hammer.png"
+dest_files=["res://.godot/imported/sp_hammer.png-dbf48e54218d5c0207cb35997cbd4658.ctex"]
 
 [params]
 

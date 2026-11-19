@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bye32jrt0mvgn" path="res://scripts/s_cable_box.gd" id="1_cable"]
 [ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="2_bubble"]
-[ext_resource type="Texture2D" uid="uid://bvnskfy35qy8c" path="res://assets/sprites/s_wires.png" id="3_wires"]
+[ext_resource type="Texture2D" uid="uid://bvnskfy35qy8c" path="res://assets/sprites/sp_wires.png" id="3_wires"]
 [ext_resource type="Script" uid="uid://bnlx5h2gte0h3" path="res://scripts/s_cable_minigame.gd" id="5_minigame"]
 
 [node name="CableBox" type="Node2D" unique_id=479318421]

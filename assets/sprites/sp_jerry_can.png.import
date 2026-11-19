@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvnskfy35qy8c"
-path="res://.godot/imported/s_wires.png-105600a7898f38ce541a565891f38ee1.ctex"
+uid="uid://cywg2uuwwq6u3"
+path="res://.godot/imported/sp_jerry_can.png-77da145b3423f4cefa6036b23a67d99f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/s_wires.png"
-dest_files=["res://.godot/imported/s_wires.png-105600a7898f38ce541a565891f38ee1.ctex"]
+source_file="res://assets/sprites/sp_jerry_can.png"
+dest_files=["res://.godot/imported/sp_jerry_can.png-77da145b3423f4cefa6036b23a67d99f.ctex"]
 
 [params]
 

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://do5gksl456m5" path="res://scripts/s_alan.gd" id="1_alan"]
 [ext_resource type="Texture2D" uid="uid://cuwymsmqi6tps" path="res://assets/sprites/ss_alan.png" id="2_alan"]
-[ext_resource type="Texture2D" uid="uid://dc0m404cqum7r" path="res://assets/sprites/s_welderMask.png" id="4_mask"]
-[ext_resource type="Texture2D" uid="uid://ck3yhiauippnv" path="res://assets/sprites/s_alan_Conversation-Welding.png" id="5_portrait"]
+[ext_resource type="Texture2D" uid="uid://dc0m404cqum7r" path="res://assets/sprites/sp_welderMask.png" id="4_mask"]
+[ext_resource type="Texture2D" uid="uid://ck3yhiauippnv" path="res://assets/sprites/sp_alan_Conversation-Welding.png" id="5_portrait"]
 [ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="6_bubble"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle"]

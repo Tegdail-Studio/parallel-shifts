@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
+[ext_resource type="Texture2D" uid="uid://o3b141wnpf6s" path="res://assets/tilesets/ts_walls_buildings.png" id="6_yv1nw"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="7_ofklw"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
-[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/show_on_start.gd" id="7_yv1nw"]
-[ext_resource type="Texture2D" uid="uid://o3b141wnpf6s" path="res://assets/tilesets/ts_walls_buildings.png" id="6_yv1nw"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="7_yv1nw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")

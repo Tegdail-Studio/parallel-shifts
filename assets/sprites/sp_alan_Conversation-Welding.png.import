@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csajhhajdeoa"
-path="res://.godot/imported/s_object_tiles_v1.png-27194ed6618416bb604e6e315b8df7ee.ctex"
+uid="uid://ck3yhiauippnv"
+path="res://.godot/imported/sp_alan_Conversation-Welding.png-4feb87c4b92e16570b4a2fe4fa382e55.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/s_object_tiles_v1.png"
-dest_files=["res://.godot/imported/s_object_tiles_v1.png-27194ed6618416bb604e6e315b8df7ee.ctex"]
+source_file="res://assets/sprites/sp_alan_Conversation-Welding.png"
+dest_files=["res://.godot/imported/sp_alan_Conversation-Welding.png-4feb87c4b92e16570b4a2fe4fa382e55.ctex"]
 
 [params]
 
