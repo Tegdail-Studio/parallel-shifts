@@ -21,7 +21,6 @@ var _fueling_player: Node2D = null
 
 func _ready() -> void:
 	add_to_group("interactable")
-	countdown_label.hide()
 	fuel_timer.one_shot = true
 	fuel_timer.timeout.connect(_on_fuel_timer_timeout)
 	set_process(false)

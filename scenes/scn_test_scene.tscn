@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="4_wbup1"]
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
-[ext_resource type="PackedScene" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="7_ofklw"]
+[ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/show_on_start.gd" id="7_yv1nw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -130,20 +132,23 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
-stamina_bar = NodePath("../CanvasLayer/StaminaBar")
+stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=463325711]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=463325711]
 
-[node name="StaminaBar" type="Label" parent="CanvasLayer" unique_id=116702301]
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=116702301]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("7_ofklw")
 theme_override_font_sizes/font_size = 32
 text = "Stamina: "
+script = ExtResource("7_yv1nw")
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
 position = Vector2(-71, 24)

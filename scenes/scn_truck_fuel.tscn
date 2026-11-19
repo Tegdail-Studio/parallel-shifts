@@ -9,6 +9,7 @@
 script = ExtResource("1_truck")
 
 [node name="ActivityBubble" parent="." unique_id=928529837 instance=ExtResource("2_bubble")]
+visible = false
 position = Vector2(0, -16)
 icon_texture = ExtResource("3_jerry")
 
@@ -18,6 +19,7 @@ position = Vector2(0, -50)
 scale = Vector2(0.1, 0.1)
 
 [node name="CountdownLabel" type="Label" parent="TextAnchor" unique_id=2114189170]
+visible = false
 offset_left = -400.0
 offset_top = 619.99994
 offset_right = 400.0

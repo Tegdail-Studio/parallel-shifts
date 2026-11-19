@@ -40,5 +40,6 @@ animation = &"idle"
 shape = SubResource("CapsuleShape2D_mhaga")
 
 [node name="ActivityBubble" parent="." unique_id=334116180 instance=ExtResource("6_bubble")]
+visible = false
 position = Vector2(2, -8)
 icon_texture = ExtResource("4_mask")
