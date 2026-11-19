@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bq3dlgui8w2ne"]
+
+[ext_resource type="Script" uid="uid://4k4six44d4rd" path="res://scripts/s_dialogue_ui.gd" id="1_ui"]
+[ext_resource type="Texture2D" uid="uid://c6fy2olapr41i" path="res://assets/sprites/s_textbox.png" id="2_textbox"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="3_nm6py"]
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1602278438]
+layer = 10
+script = ExtResource("1_ui")
+
+[node name="Textbox" type="NinePatchRect" parent="." unique_id=1803753611]
+texture_filter = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -192.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_textbox")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Text" type="Label" parent="Textbox" unique_id=324843236]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 32.0
+offset_right = -48.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_fonts/font = ExtResource("3_nm6py")
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 3
+clip_text = true
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1000172066]
+texture_filter = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -288.0
+offset_right = 288.0
+offset_bottom = -32.0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
