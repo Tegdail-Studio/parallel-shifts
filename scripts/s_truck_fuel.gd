@@ -1,0 +1,65 @@
+extends Node2D
+
+## Sits over a truck. A speech bubble with a jerry can above it shows the player
+## the truck needs fuel. Pressing "interact" while next to it starts fueling:
+## a countdown appears above the bubble, and when it finishes the bubble and
+## text go away.
+
+signal fueling_started(truck: Node)
+signal fueled(truck: Node)
+
+@export var fuel_time: float = 10.0 ## seconds it takes to fuel the truck
+
+@onready var activity_bubble: Node2D = $ActivityBubble
+@onready var countdown_label: Label = $TextAnchor/CountdownLabel
+@onready var fuel_timer: Timer = $FuelTimer
+
+var is_fueling: bool = false
+var is_fueled: bool = false
+
+
+func _ready() -> void:
+	add_to_group("interactable")
+	countdown_label.hide()
+	fuel_timer.one_shot = true
+	fuel_timer.timeout.connect(_on_fuel_timer_timeout)
+	set_process(false)
+
+
+## Called by the player when they press interact while facing the truck.
+func interact(player: Node2D) -> void:
+	# Fueling isn't a conversation, so don't leave the player "talking" to the truck
+	# (otherwise their next interact press would just come back here).
+	if "talking_to" in player and player.talking_to == self:
+		player.talking_to = null
+	if is_fueling or is_fueled:
+		return
+	start_fueling()
+
+
+func start_fueling() -> void:
+	is_fueling = true
+	fuel_timer.start(fuel_time)
+	_update_text()
+	countdown_label.show()
+	set_process(true)
+	fueling_started.emit(self)
+
+
+func _process(_delta: float) -> void:
+	_update_text()
+
+
+func _update_text() -> void:
+	var seconds := int(ceil(fuel_timer.time_left))
+	countdown_label.text = "Fueling: %d %s remaining" % [seconds, "second" if seconds == 1 else "seconds"]
+
+
+func _on_fuel_timer_timeout() -> void:
+	is_fueling = false
+	is_fueled = true
+	set_process(false)
+	countdown_label.hide()
+	activity_bubble.hide()
+	print("Truck: fueled")
+	fueled.emit(self)
