@@ -42,9 +42,9 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.stop()
 		
 	if input_vector.x < 0:
-		animated_sprite.flip_h = true
+		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
 	elif input_vector.x > 0:
-		animated_sprite.flip_h = false
+		animated_sprite.scale.x = abs(animated_sprite.scale.x)
 	
 	var current_speed := speed
 	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:

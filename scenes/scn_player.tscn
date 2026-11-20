@@ -108,9 +108,9 @@ stamina_regen_cooldown_timer = NodePath("StaminaRegenCooldown")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1019503168]
 texture_filter = 1
 use_parent_material = true
-position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_m8ub5")
 animation = &"running"
+offset = Vector2(-0.5, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554554247]
 shape = SubResource("CapsuleShape2D_ufgnm")

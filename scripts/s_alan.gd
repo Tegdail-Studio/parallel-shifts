@@ -35,7 +35,10 @@ func start_conversation(player: Node2D) -> void:
 	activity_bubble.visible = false
 	DialogueUI.open(conversation_portrait, dialogue_text)
 	# Turn to face the player.
-	animated_sprite.flip_h = player.global_position.x < global_position.x
+	if player.global_position.x < global_position.x:
+		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
+	else:
+		animated_sprite.scale.x = abs(animated_sprite.scale.x)
 	print("%s: conversation started" % npc_name)
 	conversation_started.emit(self)
 
