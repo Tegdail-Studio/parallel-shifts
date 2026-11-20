@@ -233,6 +233,8 @@ position = Vector2(-58, -44)
 position = Vector2(25, 30)
 shift_state = NodePath("../ShiftState")
 
+[node name="Node2D" type="Node2D" parent="." unique_id=1866568492]
+
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
