@@ -7,15 +7,18 @@
 offsets = PackedFloat32Array(0, 0.4691358, 1)
 colors = PackedColorArray(0.219517, 1, 0.9572639, 0.49803922, 0.47109294, 0.7032148, 0.9999915, 0.49803922, 0.7078584, 0.0018632376, 0.8836458, 0.49803922)
 
-[node name="DirtPile" type="Area2D" unique_id=325916417 node_paths=PackedStringArray("collider")]
+[node name="DirtPile" type="Area2D" unique_id=325916417 node_paths=PackedStringArray("collider", "sprite") groups=["shiftables"]]
+use_parent_material = true
 script = ExtResource("1_0b6i6")
 collider = NodePath("StaticBody2D")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1913956933]
 polygon = PackedVector2Array(-5, -10, -19, 4, -21, 7, -23, 10, -24, 13, -24, 16, 24, 16, 24, 14, 20, 10, 18, 7, 16, 5, 15, 3, 11, -1, 9, -4, 7, -7, 4, -10)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1561232698]
 texture_filter = 1
+use_parent_material = true
 texture = ExtResource("1_f3xgh")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=183976704]
@@ -24,8 +27,8 @@ texture = ExtResource("1_f3xgh")
 polygon = PackedVector2Array(-5, -10, -19, 4, -21, 7, -23, 10, -24, 13, -24, 16, 24, 16, 24, 14, 20, 10, 18, 7, 16, 5, 15, 3, 11, -1, 9, -4, 7, -7, 4, -10)
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=912590374]
-amount = 14
-lifetime = 20.0
+amount = 16
+lifetime = 10.0
 preprocess = 20.0
 explosiveness = 0.45
 lifetime_randomness = 0.5
@@ -34,5 +37,5 @@ emission_points = PackedVector2Array(-24, 13, -24, 14, -24, 15, -23, 10, -23, 11
 emission_colors = PackedColorArray()
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_max = 0.5
+initial_velocity_max = 0.75
 color_initial_ramp = SubResource("Gradient_0b6i6")

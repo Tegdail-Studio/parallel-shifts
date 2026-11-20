@@ -71,7 +71,7 @@ func is_movement_locked() -> bool:
 	return talking_to != null or fueling_at != null
 
 
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _is_shifted: bool) -> void:
 	material = texture
 
 func _unhandled_input(event: InputEvent) -> void:

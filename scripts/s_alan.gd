@@ -51,5 +51,5 @@ func end_conversation() -> void:
 	conversation_ended.emit(self)
 
 
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _shifted) -> void:
 	material = texture

@@ -54,5 +54,5 @@ func _start_idle() -> void:
 	_timer = randf_range(idle_time_range.x, idle_time_range.y)
 
 
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _shifted) -> void:
 	material = texture

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="7_yv1nw"]
 [ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="14_hv37u"]
+[ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="14_mdiry"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -229,13 +230,17 @@ position = Vector2(24, -32)
 [node name="TruckFuel" parent="." unique_id=915495474 instance=ExtResource("7_truck")]
 position = Vector2(-58, -44)
 
-[node name="DirtPile" parent="." unique_id=183976704 node_paths=PackedStringArray("shift_state") instance=ExtResource("14_hv37u")]
-position = Vector2(25, 30)
-shift_state = NodePath("../ShiftState")
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=1866568492]
+script = ExtResource("14_mdiry")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1866568492]
+[node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("14_hv37u")]
+position = Vector2(2, 18)
+
+[node name="DirtPile2" parent="OverworldObjects" unique_id=1445355193 instance=ExtResource("14_hv37u")]
+position = Vector2(-30, 95)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
