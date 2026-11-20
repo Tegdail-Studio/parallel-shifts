@@ -5,9 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://dc0m404cqum7r" path="res://assets/sprites/sp_welderMask.png" id="4_mask"]
 [ext_resource type="Texture2D" uid="uid://ck3yhiauippnv" path="res://assets/sprites/sp_alan_Conversation-Welding.png" id="5_portrait"]
 [ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="6_bubble"]
+[ext_resource type="Texture2D" uid="uid://cxns8uainv7sg" path="res://assets/sprites/ss_alanConversation.png" id="7_unmasked"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
 atlas = ExtResource("2_alan")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unmasked"]
+atlas = ExtResource("7_unmasked")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_alan"]
@@ -28,6 +33,7 @@ height = 16.0
 [node name="Alan" type="StaticBody2D" unique_id=1803873016]
 script = ExtResource("1_alan")
 conversation_portrait = ExtResource("5_portrait")
+unmasked_portrait = SubResource("AtlasTexture_unmasked")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1669306389]
 texture_filter = 1

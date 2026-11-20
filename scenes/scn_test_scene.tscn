@@ -221,13 +221,15 @@ script = ExtResource("7_yv1nw")
 position = Vector2(-57, 23)
 motion_mode = 1
 
-[node name="Alan" parent="." unique_id=31040471 instance=ExtResource("5_alan")]
-position = Vector2(63, 27)
+[node name="Tasks" type="Node" parent="." unique_id=1027688167]
 
-[node name="CableBox" parent="." unique_id=400269080 instance=ExtResource("6_cable")]
+[node name="CableBox" parent="Tasks" unique_id=400269080 instance=ExtResource("6_cable")]
 position = Vector2(24, -32)
 
-[node name="TruckFuel" parent="." unique_id=915495474 instance=ExtResource("7_truck")]
+[node name="Alan" parent="Tasks" unique_id=31040471 instance=ExtResource("5_alan")]
+position = Vector2(63, 27)
+
+[node name="TruckFuel" parent="Tasks" unique_id=915495474 instance=ExtResource("7_truck")]
 position = Vector2(-58, -44)
 
 [node name="OverworldObjects" type="Node2D" parent="." unique_id=1866568492]
@@ -244,3 +246,4 @@ position = Vector2(-30, 95)
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Alan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
