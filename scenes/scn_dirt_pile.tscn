@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://n4o10paw2u6d"]
+
+[ext_resource type="Script" uid="uid://nlnjkk86bo3d" path="res://scripts/s_dirt_pile.gd" id="1_0b6i6"]
+[ext_resource type="Texture2D" uid="uid://dqlc6ch1xw8c3" path="res://assets/sprites/sp_pileofdirt.png" id="1_f3xgh"]
+
+[node name="DirtPile" type="Area2D" unique_id=325916417 node_paths=PackedStringArray("collider")]
+script = ExtResource("1_0b6i6")
+collider = NodePath("StaticBody2D")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1913956933]
+polygon = PackedVector2Array(-5, -10, -19, 4, -21, 7, -23, 10, -24, 13, -24, 16, 24, 16, 24, 14, 20, 10, 18, 7, 16, 5, 15, 3, 11, -1, 9, -4, 7, -7, 4, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1561232698]
+texture_filter = 1
+texture = ExtResource("1_f3xgh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=183976704]
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1491186885]
+polygon = PackedVector2Array(-5, -10, -19, 4, -21, 7, -23, 10, -24, 13, -24, 16, 24, 16, 24, 14, 20, 10, 18, 7, 16, 5, 15, 3, 11, -1, 9, -4, 7, -7, 4, -10)

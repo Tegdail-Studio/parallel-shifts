@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="7_ofklw"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="7_yv1nw"]
+[ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="14_hv37u"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -187,6 +188,7 @@ tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
 position = Vector2(8, -8)
+motion_mode = 1
 speed = 50
 sprint_speed = 80
 stamina_drain_per_second = 20.0
@@ -216,6 +218,7 @@ script = ExtResource("7_yv1nw")
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
 position = Vector2(-57, 23)
+motion_mode = 1
 
 [node name="Alan" parent="." unique_id=31040471 instance=ExtResource("5_alan")]
 position = Vector2(63, 27)
@@ -225,6 +228,10 @@ position = Vector2(24, -32)
 
 [node name="TruckFuel" parent="." unique_id=915495474 instance=ExtResource("7_truck")]
 position = Vector2(-58, -44)
+
+[node name="DirtPile" parent="." unique_id=183976704 node_paths=PackedStringArray("shift_state") instance=ExtResource("14_hv37u")]
+position = Vector2(25, 30)
+shift_state = NodePath("../ShiftState")
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
