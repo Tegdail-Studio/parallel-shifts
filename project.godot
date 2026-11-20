@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 ShiftState="*uid://db72asroqvn51"
 DialogueUI="*res://scenes/scn_dialogue_ui.tscn"
+LevelManager="*res://scripts/s_level_manager.gd"
 
 [display]
 

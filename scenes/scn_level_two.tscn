@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://wos0xrmj3obo"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_0rhpd"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_vgddl"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_7pu8f"]
+[ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="3_ox5ts"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_twng2"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="5_1w1as"]
+[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_vx54p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_guldt"]
+shader = ExtResource("2_7pu8f")
+
+[node name="Level Two" type="Node2D" unique_id=761831876]
+
+[node name="ShiftState" type="Node" parent="." unique_id=1553749563]
+script = ExtResource("1_0rhpd")
+shifted_shader = SubResource("ShaderMaterial_guldt")
+
+[node name="World" type="Node" parent="." unique_id=838550055]
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1939025236]
+
+[node name="WallTiles" type="TileMapLayer" parent="World" unique_id=2133601123]
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=1664560868]
+
+[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_vgddl")]
+position = Vector2(8, -8)
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+stamina_bar = NodePath("../HUD/StaminaBar")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1314002297]
+zoom = Vector2(10, 10)
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2075716436]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=735590768]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_twng2")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("5_1w1as")
+
+[node name="ShiftTimer" parent="." unique_id=1369344444 instance=ExtResource("6_vx54p")]
+
+[node name="Tasks" type="Node" parent="." unique_id=1878994734]
+
+[node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("3_ox5ts")]
+position = Vector2(63, 27)
+
+[node name="Alan2" parent="Tasks" unique_id=269206754 instance=ExtResource("3_ox5ts")]
+position = Vector2(-53, -34)

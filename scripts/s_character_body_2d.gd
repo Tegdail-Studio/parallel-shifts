@@ -26,7 +26,10 @@ var stamina_bar_original_text: String
 var stamina: float = 100.0
 
 func _ready() -> void:
-	stamina_bar_original_text = stamina_bar.text
+	if stamina_bar:
+		stamina_bar_original_text = stamina_bar.text
+	else:
+		push_warning("%s: stamina_bar isn't set, so stamina won't be shown" % name)
 
 func _physics_process(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -53,7 +56,8 @@ func _physics_process(delta: float) -> void:
 		stamina_regen_cooldown_timer.start(stamina_regen_cooldown)
 	elif stamina < max_stamina and stamina_regen_cooldown_timer.time_left == 0:
 		stamina = stamina + stamina_regen_per_second * delta
-	stamina_bar.text = stamina_bar_original_text + str(int(stamina))
+	if stamina_bar:
+		stamina_bar.text = stamina_bar_original_text + str(int(stamina))
 	
 	velocity = input_vector * current_speed
 	

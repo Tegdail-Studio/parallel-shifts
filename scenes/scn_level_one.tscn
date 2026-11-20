@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://1l7xfwycm1v2"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_nsixj"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_xge2b"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="3_13vni"]
+[ext_resource type="Texture2D" uid="uid://de17hnbdq2uby" path="res://assets/tilesets/ts_object_tiles_v1.png" id="3_32jjb"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_2vcha"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="5_vcuxx"]
+[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_rrmy7"]
+[ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="7_5wxwo"]
+[ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="10_kka8i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rmxng"]
+shader = ExtResource("2_xge2b")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nsixj"]
+texture = ExtResource("3_32jjb")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+5:0/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/size_in_atlas = Vector2i(3, 2)
+0:3/0 = 0
+3:3/size_in_atlas = Vector2i(3, 2)
+3:3/0 = 0
+6:3/size_in_atlas = Vector2i(3, 2)
+6:3/0 = 0
+0:1/size_in_atlas = Vector2i(2, 1)
+0:1/0 = 0
+4:0/size_in_atlas = Vector2i(1, 2)
+4:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pghy2"]
+sources/0 = SubResource("TileSetAtlasSource_nsixj")
+
+[node name="Level One" type="Node2D" unique_id=1793856123]
+
+[node name="ShiftState" type="Node" parent="." unique_id=318600422]
+script = ExtResource("1_nsixj")
+shifted_shader = SubResource("ShaderMaterial_rmxng")
+
+[node name="World" type="Node" parent="." unique_id=1956030705]
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1560605713]
+
+[node name="WallTiles" type="TileMapLayer" parent="World" unique_id=746031084]
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=1224227492]
+texture_filter = 1
+tile_map_data = PackedByteArray(0, 0, 255, 255, 3, 0, 0, 0, 3, 0, 3, 0, 0, 0, 2, 0, 2, 0, 0, 0, 6, 0, 3, 0, 0, 0, 253, 255, 2, 0, 0, 0, 1, 0, 2, 0, 0, 0, 5, 0, 5, 0, 0, 0, 1, 0, 2, 0, 0, 0)
+tile_set = SubResource("TileSet_pghy2")
+
+[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("3_13vni")]
+position = Vector2(8, -8)
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+stamina_bar = NodePath("../HUD/StaminaBar")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=922969901]
+zoom = Vector2(10, 10)
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=728021086]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=262029633]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_2vcha")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("5_vcuxx")
+
+[node name="ShiftTimer" parent="." unique_id=914045487 instance=ExtResource("6_rrmy7")]
+
+[node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("7_5wxwo")]
+position = Vector2(-68, -17)
+
+[node name="Tasks" type="Node" parent="." unique_id=595464030]
+
+[node name="TruckFuel" parent="Tasks" unique_id=179799494 instance=ExtResource("10_kka8i")]
+position = Vector2(-9, 68)
+
+[node name="TruckFuel" parent="Tasks/TruckFuel" unique_id=1055127621 instance=ExtResource("10_kka8i")]
+position = Vector2(48, -16)
