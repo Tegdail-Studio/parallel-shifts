@@ -182,7 +182,7 @@ tile_set = SubResource("TileSet_m0imb")
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=151103869]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD+/wIAAQADAAAAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAABAP//AQACAAAAAAD7/wEAAQAAAAAAAAD8//v/AQAAAAMAAAD7//3/AQABAAIAAAAAAPv/AQAHAAAAAAAAAPz/AQAHAAEAAAABAPv/AQAIAAAAAAACAPv/AQAJAAAAAAACAPz/AQAJAAEAAAABAPz/AQAIAAEAAAAEAPz/AQAEAAAAAAD9/wQAAQAAAAEAAAAFAP7/AQADAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAUAAQAFAAAAAAD+/wIAAQADAAAAAAAEAAYAAQAFAAEAAAAEAAMAAQADAAAAAAABAP//AQACAAAAAAD7/wEAAQAAAAAAAAD9/wQAAQAAAAEAAAAFAP7/AQADAAEAAAD8//z/AQAAAAMAAAADAP3/AQAEAAAAAAA=")
 tile_set = SubResource("TileSet_vkpk0")
 
 [node name="Player" parent="." unique_id=122216972 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_pfh3j")]
@@ -215,16 +215,16 @@ text = "Stamina: "
 script = ExtResource("7_yv1nw")
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
-position = Vector2(-71, 24)
+position = Vector2(-57, 23)
 
 [node name="Alan" parent="." unique_id=31040471 instance=ExtResource("5_alan")]
 position = Vector2(63, 27)
 
 [node name="CableBox" parent="." unique_id=400269080 instance=ExtResource("6_cable")]
-position = Vector2(20, -31)
+position = Vector2(24, -32)
 
 [node name="TruckFuel" parent="." unique_id=915495474 instance=ExtResource("7_truck")]
-position = Vector2(-57, -45)
+position = Vector2(-58, -44)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
