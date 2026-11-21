@@ -244,6 +244,5 @@ position = Vector2(-30, 95)
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
-[connection signal="shift" from="ShiftState" to="Alan" method="_on_shift_state_shift"]
-[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]

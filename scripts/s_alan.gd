@@ -56,10 +56,10 @@ func _ready() -> void:
 
 
 func interact(player: Node2D) -> void:
-	if in_conversation:
-		end_conversation()
-	else:
+	if not in_conversation:
 		start_conversation(player)
+	else:
+		end_conversation()
 
 
 func start_conversation(player: Node2D) -> void:
