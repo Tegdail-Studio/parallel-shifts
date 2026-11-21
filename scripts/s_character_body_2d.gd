@@ -42,17 +42,24 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.stop()
 		
 	if input_vector.x < 0:
-		animated_sprite.flip_h = true
+		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
 	elif input_vector.x > 0:
-		animated_sprite.flip_h = false
+		animated_sprite.scale.x = abs(animated_sprite.scale.x)
 	
 	var current_speed := speed
 	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:
 		current_speed = sprint_speed
 		stamina = stamina - stamina_drain_per_second * delta
 		stamina_regen_cooldown_timer.start(stamina_regen_cooldown)
+		
+		animated_sprite.animation = "running"
 	elif stamina < max_stamina and stamina_regen_cooldown_timer.time_left == 0:
 		stamina = stamina + stamina_regen_per_second * delta
+		
+		animated_sprite.animation = "walking"
+	else:
+		animated_sprite.animation = "walking"
+	
 	stamina_bar.text = stamina_bar_original_text + str(int(stamina))
 	
 	velocity = input_vector * current_speed
@@ -64,7 +71,7 @@ func is_movement_locked() -> bool:
 	return talking_to != null or fueling_at != null
 
 
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _is_shifted: bool) -> void:
 	material = texture
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -63,8 +63,37 @@ animations = [{
 "texture": SubResource("AtlasTexture_n8jd0")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 7.0
+"name": &"running",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eadt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tory2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0jl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evndh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1q25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j31ep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t23p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8jd0")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 10.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ufgnm"]
@@ -79,8 +108,9 @@ stamina_regen_cooldown_timer = NodePath("StaminaRegenCooldown")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1019503168]
 texture_filter = 1
 use_parent_material = true
-position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_m8ub5")
+animation = &"running"
+offset = Vector2(-0.5, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554554247]
 shape = SubResource("CapsuleShape2D_ufgnm")

@@ -6,7 +6,7 @@ void vertex() {
 
 void fragment() {
 	vec4 input_color = texture(TEXTURE, UV);
-	COLOR = vec4(1.0 - input_color.r , 1.0 - input_color.g, 1.0- input_color.b, input_color.a);
+	COLOR = vec4(1.0 - input_color.r , 1.0 - input_color.g, 1.0 - input_color.b, input_color.a);
 }
 
 //void light() {
