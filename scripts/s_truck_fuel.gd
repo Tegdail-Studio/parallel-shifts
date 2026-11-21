@@ -7,6 +7,8 @@ extends Node2D
 
 signal fueling_started(truck: Node)
 signal fueled(truck: Node)
+## Emitted when this task is finished. The shift timer listens for it to check for a win.
+signal task_completed(task: Node)
 
 @export var fuel_time: float = 10.0 ## seconds it takes to fuel the truck
 
@@ -21,6 +23,7 @@ var _fueling_player: Node2D = null
 
 func _ready() -> void:
 	add_to_group("interactable")
+	add_to_group("tasks")
 	fuel_timer.one_shot = true
 	fuel_timer.timeout.connect(_on_fuel_timer_timeout)
 	set_process(false)
@@ -70,3 +73,8 @@ func _on_fuel_timer_timeout() -> void:
 	_fueling_player = null
 	print("Truck: fueled")
 	fueled.emit(self)
+	task_completed.emit(self)
+
+
+func is_task_complete() -> bool:
+	return is_fueled

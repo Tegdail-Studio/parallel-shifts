@@ -4,6 +4,8 @@ signal conversation_started(npc: Node)
 signal conversation_ended(npc: Node)
 signal mask_put_on(npc: Node)
 signal mask_taken_off(npc: Node)
+## Emitted when this task is finished. The shift timer listens for it to check for a win.
+signal task_completed(task: Node)
 
 const MASK_CHOICES: Array[Dictionary] = [
 	{"text": "You'll burn your eyes out without that mask.", "correct": true,
@@ -51,6 +53,7 @@ var _unused_correct: Array[int] = []
 
 func _ready() -> void:
 	add_to_group("interactable")
+	add_to_group("tasks")
 	animated_sprite.play("idle")
 	_update_mask_visuals()
 
@@ -96,6 +99,12 @@ func put_on_mask() -> void:
 	wearing_mask = true
 	print("%s: put on welding mask" % npc_name)
 	mask_put_on.emit(self)
+	task_completed.emit(self)
+
+
+## Alan's task is done while he has his welding mask on.
+func is_task_complete() -> bool:
+	return wearing_mask
 
 
 func take_off_mask() -> void:
