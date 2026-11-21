@@ -8,6 +8,8 @@ extends Node2D
 signal menu_opened(cable_box: Node)
 signal menu_closed(cable_box: Node)
 signal fixed(cable_box: Node)
+## Emitted when this task is finished. The shift timer listens for it to check for a win.
+signal task_completed(task: Node)
 
 @onready var activity_bubble: Node2D = $ActivityBubble
 @onready var menu: CanvasLayer = $Menu
@@ -19,6 +21,7 @@ var is_fixed: bool = false
 
 func _ready() -> void:
 	add_to_group("interactable")
+	add_to_group("tasks")
 	menu.hide()
 	wire_board.completed.connect(_on_wires_completed)
 
@@ -51,3 +54,8 @@ func _on_wires_completed() -> void:
 	is_fixed = true
 	print("Cable box: all wires connected")
 	fixed.emit(self)
+	task_completed.emit(self)
+
+
+func is_task_complete() -> bool:
+	return is_fixed
