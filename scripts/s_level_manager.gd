@@ -63,6 +63,12 @@ func restart_game() -> void:
 	go_to_level(0)
 
 
+## Placeholder: there's no main menu scene yet, so this does nothing yet.
+## Used by the ShiftTimer end screen and the pause menu.
+func go_to_main_menu() -> void:
+	print("Main menu: not implemented yet")
+
+
 func _change_scene(path: String) -> void:
 	_reset_global_state()
 	var err := get_tree().change_scene_to_file(path)

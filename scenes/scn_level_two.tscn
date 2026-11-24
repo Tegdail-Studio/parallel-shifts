@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="4_twng2"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="5_1w1as"]
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_vx54p"]
+[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_guldt"]
 shader = ExtResource("2_7pu8f")
@@ -54,7 +55,9 @@ theme_override_font_sizes/font_size = 32
 text = "Stamina: "
 script = ExtResource("5_1w1as")
 
-[node name="ShiftTimer" parent="." unique_id=1369344444 instance=ExtResource("6_vx54p")]
+[node name="ShiftTimer" parent="HUD" unique_id=1369344444 instance=ExtResource("6_vx54p")]
+
+[node name="PauseMenu" parent="HUD" instance=ExtResource("pause_menu")]
 
 [node name="Tasks" type="Node" parent="." unique_id=1878994734]
 

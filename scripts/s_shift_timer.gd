@@ -132,11 +132,6 @@ func _next_shift() -> void:
 # The end button is Retry after a fail and Main Menu after a win.
 func _on_end_button_pressed() -> void:
 	if _won:
-		_return_to_main_menu()
+		LevelManager.go_to_main_menu()
 	else:
 		LevelManager.restart_level()
-
-
-## Placeholder: there's no main menu yet, so this doesn't go anywhere.
-func _return_to_main_menu() -> void:
-	print("Main menu: not implemented yet")
