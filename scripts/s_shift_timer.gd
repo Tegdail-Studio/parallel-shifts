@@ -15,7 +15,7 @@ signal time_up
 signal all_tasks_completed
 
 ## Length of the shift in seconds.
-@export var shift_duration: float = 180.0
+@export var shift_duration: float = 60.0
 ## Below this many seconds left, the timer turns red.
 @export var warning_time: float = 30.0
 
@@ -24,7 +24,8 @@ const WARNING_COLOR := Color(0.9, 0.2, 0.15, 1)
 const WIN_COLOR := Color(0.35, 0.8, 0.3, 1)
 const FAIL_COLOR := Color(0.9, 0.2, 0.15, 1)
 
-@onready var time_label: Label = $TimeLabel
+@onready var time_label: Label = $TopBar/TimeLabel
+@onready var tasks_label: Label = $TopBar/TasksLabel
 @onready var end_screen: Control = $EndScreen
 @onready var title_label: Label = $EndScreen/Content/Title
 @onready var subtitle_label: Label = $EndScreen/Content/Subtitle
@@ -53,6 +54,7 @@ func _ready() -> void:
 func _connect_tasks() -> void:
 	for task in get_tree().get_nodes_in_group("tasks"):
 		task.task_completed.connect(_on_task_completed)
+	_update_tasks_label()
 
 
 func _process(delta: float) -> void:
@@ -77,6 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_task_completed(_task: Node) -> void:
+	_update_tasks_label()
 	if not running:
 		return
 	for task in get_tree().get_nodes_in_group("tasks"):
@@ -94,9 +97,23 @@ func _update_label() -> void:
 		WARNING_COLOR if time_left <= warning_time else NORMAL_COLOR)
 
 
+## Shows the share of "tasks" group nodes that are complete, e.g. "67%".
+func _update_tasks_label() -> void:
+	var tasks := get_tree().get_nodes_in_group("tasks")
+	if tasks.is_empty():
+		tasks_label.text = "100%"
+		return
+	var done := 0
+	for task in tasks:
+		if task.is_task_complete():
+			done += 1
+	tasks_label.text = "%d%%" % floori(100.0 * done / tasks.size())
+
+
 func _win() -> void:
 	_won = true
 	time_label.add_theme_color_override("font_color", WIN_COLOR)
+	tasks_label.add_theme_color_override("font_color", WIN_COLOR)
 	if LevelManager.has_next_level():
 		next_shift_button.show()
 		_show_end_screen("Shift Complete", "Every task got done. Nice work.", WIN_COLOR, "Main Menu")
