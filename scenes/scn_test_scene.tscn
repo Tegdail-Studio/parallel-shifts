@@ -238,8 +238,9 @@ position = Vector2(63, 27)
 [node name="TruckFuel" parent="Tasks" unique_id=915495474 instance=ExtResource("7_truck")]
 position = Vector2(-58, -44)
 
-[node name="OverworldObjects" type="Node2D" parent="." unique_id=1866568492]
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=1866568492 node_paths=PackedStringArray("player")]
 script = ExtResource("14_mdiry")
+player = NodePath("../Player")
 
 [node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("14_hv37u")]
 position = Vector2(2, 18)
