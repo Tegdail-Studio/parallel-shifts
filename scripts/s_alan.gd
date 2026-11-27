@@ -79,8 +79,7 @@ func start_conversation(player: Node2D) -> void:
 		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
 	else:
 		animated_sprite.scale.x = abs(animated_sprite.scale.x)
-  
-  _welding_player.play()
+	_welding_player.play()
 	
 	if wearing_mask:
 		DialogueUI.open(conversation_portrait, dialogue_text)

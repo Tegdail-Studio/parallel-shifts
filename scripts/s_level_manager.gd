@@ -11,6 +11,8 @@ extends Node
 
 signal level_changed(index: int)
 
+const MAIN_MENU := "res://scenes/scn_main_menu.tscn"
+
 const LEVELS: Array[String] = [
 	"res://scenes/scn_level_one.tscn",
 	"res://scenes/scn_level_two.tscn",
@@ -63,10 +65,10 @@ func restart_game() -> void:
 	go_to_level(0)
 
 
-## Placeholder: there's no main menu scene yet, so this does nothing yet.
 ## Used by the ShiftTimer end screen and the pause menu.
 func go_to_main_menu() -> void:
-	print("Main menu: not implemented yet")
+	current_index = -1
+	_change_scene(MAIN_MENU)
 
 
 func _change_scene(path: String) -> void:
