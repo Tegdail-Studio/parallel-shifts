@@ -13,6 +13,10 @@ const WIRE_THICKNESS := 3 # in sprite pixels
 const WIRE_HALF := 1 # pixels either side of the wire's centre line
 
 @export var texture: Texture2D = preload("res://assets/sprites/sp_cable_box.png")
+## Played every time a wire is connected to the right terminal.
+@export var connect_sound: AudioStream = preload("res://assets/sounds/sfx_wire_connect.mp3")
+
+var _connect_player := AudioStreamPlayer.new()
 
 # right_order[row] = index into WIRE_COLORS shown on that right-hand terminal.
 var right_order: Array[int] = []
@@ -25,6 +29,8 @@ var is_complete: bool = false
 
 
 func _ready() -> void:
+	_connect_player.stream = connect_sound
+	add_child(_connect_player)
 	reset()
 
 
@@ -66,6 +72,7 @@ func _gui_input(event: InputEvent) -> void:
 			var target := _hit_terminal(RIGHT_X, p)
 			if target != -1 and right_order[target] == dragging_from:
 				connections[dragging_from] = target
+				_connect_player.play()
 			dragging_from = -1
 			queue_redraw()
 			accept_event()

@@ -17,6 +17,12 @@ var talking_to: Node2D = null
 ## The truck the player is currently fueling, if any. Movement is locked while set.
 var fueling_at: Node2D = null
 
+@export_group("Footsteps")
+## Loops while the player walks.
+@export var walk_sound: AudioStream = preload("res://assets/sounds/sfx_walk.mp3")
+## Loops while the player sprints.
+@export var run_sound: AudioStream = preload("res://assets/sounds/sfx_run.mp3")
+
 @export_group("Connected Nodes")
 @export var animated_sprite: AnimatedSprite2D
 @export var stamina_bar: Label
@@ -25,11 +31,18 @@ var fueling_at: Node2D = null
 var stamina_bar_original_text: String
 var stamina: float = 100.0
 
+var _walk_player := AudioStreamPlayer.new()
+var _run_player := AudioStreamPlayer.new()
+
 func _ready() -> void:
 	if stamina_bar:
 		stamina_bar_original_text = stamina_bar.text
 	else:
 		push_warning("%s: stamina_bar isn't set, so stamina won't be shown" % name)
+	_walk_player.stream = _looping(walk_sound)
+	_run_player.stream = _looping(run_sound)
+	add_child(_walk_player)
+	add_child(_run_player)
 
 func _physics_process(delta: float) -> void:
 	var input_vector: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -50,7 +63,9 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.flip_h = false
 	
 	var current_speed := speed
+	var running := false
 	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:
+		running = true
 		current_speed = sprint_speed
 		stamina = stamina - stamina_drain_per_second * delta
 		stamina_regen_cooldown_timer.start(stamina_regen_cooldown)
@@ -62,6 +77,29 @@ func _physics_process(delta: float) -> void:
 	velocity = input_vector * current_speed
 	
 	move_and_slide()
+	_update_footsteps(input_vector != Vector2.ZERO, running)
+
+## Plays the run loop while sprinting, the walk loop while walking, and nothing while still.
+func _update_footsteps(moving: bool, running: bool) -> void:
+	_set_playing(_run_player, moving and running)
+	_set_playing(_walk_player, moving and not running)
+
+
+func _set_playing(player: AudioStreamPlayer, should_play: bool) -> void:
+	if should_play and not player.playing:
+		player.play()
+	elif not should_play and player.playing:
+		player.stop()
+
+
+# A copy of the sound set to loop, so the shared imported file isn't changed.
+func _looping(sound: AudioStream) -> AudioStream:
+	if sound == null:
+		return null
+	var copy := sound.duplicate() as AudioStream
+	if "loop" in copy:
+		copy.loop = true
+	return copy
 
 ## True while talking to an NPC, using the cable box, or fueling a truck.
 func is_movement_locked() -> bool:

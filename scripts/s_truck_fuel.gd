@@ -11,6 +11,8 @@ signal fueled(truck: Node)
 signal task_completed(task: Node)
 
 @export var fuel_time: float = 10.0 ## seconds it takes to fuel the truck
+## Loops while the truck is being fueled.
+@export var fueling_sound: AudioStream = preload("res://assets/sounds/sfx_fueling.mp3")
 
 @onready var activity_bubble: Node2D = $ActivityBubble
 @onready var countdown_label: Label = $TextAnchor/CountdownLabel
@@ -19,6 +21,7 @@ signal task_completed(task: Node)
 var is_fueling: bool = false
 var is_fueled: bool = false
 var _fueling_player: Node2D = null
+var _fueling_sound_player := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
@@ -26,6 +29,12 @@ func _ready() -> void:
 	add_to_group("tasks")
 	fuel_timer.one_shot = true
 	fuel_timer.timeout.connect(_on_fuel_timer_timeout)
+	if fueling_sound:
+		var sound := fueling_sound.duplicate() as AudioStream
+		if "loop" in sound:
+			sound.loop = true
+		_fueling_sound_player.stream = sound
+	add_child(_fueling_sound_player)
 	set_process(false)
 
 
@@ -49,6 +58,7 @@ func start_fueling() -> void:
 	fuel_timer.start(fuel_time)
 	_update_text()
 	countdown_label.show()
+	_fueling_sound_player.play()
 	set_process(true)
 	fueling_started.emit(self)
 
@@ -66,6 +76,7 @@ func _on_fuel_timer_timeout() -> void:
 	is_fueling = false
 	is_fueled = true
 	set_process(false)
+	_fueling_sound_player.stop()
 	countdown_label.hide()
 	activity_bubble.hide()
 	if _fueling_player and _fueling_player.fueling_at == self:
