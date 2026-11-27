@@ -7,14 +7,15 @@ extends CanvasLayer
 ## Every node in the "tasks" group counts as a task. A task emits task_completed(task)
 ## when it's done and has is_task_complete() -> bool. Once every task is complete the
 ## timer stops and the win screen shows; if the timer reaches 0 first, the fail screen shows.
-## While either screen is up the game is paused. The retry / play again button reloads the level;
-## the win screen also has a Next Shift button, which does nothing yet.
+## While either screen is up the game is paused. On the fail screen the Retry button reloads the level.
+## On the win screen that button is Main Menu instead (placeholder until there's a menu), and a
+## Next Shift button loads the next level via LevelManager; it's hidden on the last level.
 
 signal time_up
 signal all_tasks_completed
 
 ## Length of the shift in seconds.
-@export var shift_duration: float = 180.0
+@export var shift_duration: float = 60.0
 ## Below this many seconds left, the timer turns red.
 @export var warning_time: float = 30.0
 
@@ -23,7 +24,8 @@ const WARNING_COLOR := Color(0.9, 0.2, 0.15, 1)
 const WIN_COLOR := Color(0.35, 0.8, 0.3, 1)
 const FAIL_COLOR := Color(0.9, 0.2, 0.15, 1)
 
-@onready var time_label: Label = $TimeLabel
+@onready var time_label: Label = $TopBar/TimeLabel
+@onready var tasks_label: Label = $TopBar/TasksLabel
 @onready var end_screen: Control = $EndScreen
 @onready var title_label: Label = $EndScreen/Content/Title
 @onready var subtitle_label: Label = $EndScreen/Content/Subtitle
@@ -34,6 +36,7 @@ var time_left: float
 var running: bool = true
 ## All tasks are done, but the win screen waits for any open dialogue to be closed first.
 var _win_pending: bool = false
+var _won: bool = false
 
 
 func _ready() -> void:
@@ -41,7 +44,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	time_left = shift_duration
 	end_screen.hide()
-	end_button.pressed.connect(_restart)
+	end_button.pressed.connect(_on_end_button_pressed)
 	next_shift_button.pressed.connect(_next_shift)
 	_update_label()
 	# Tasks further down the tree aren't in their group until their own _ready runs.
@@ -51,6 +54,7 @@ func _ready() -> void:
 func _connect_tasks() -> void:
 	for task in get_tree().get_nodes_in_group("tasks"):
 		task.task_completed.connect(_on_task_completed)
+	_update_tasks_label()
 
 
 func _process(delta: float) -> void:
@@ -75,6 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_task_completed(_task: Node) -> void:
+	_update_tasks_label()
 	if not running:
 		return
 	for task in get_tree().get_nodes_in_group("tasks"):
@@ -87,16 +92,35 @@ func _on_task_completed(_task: Node) -> void:
 
 func _update_label() -> void:
 	var seconds := int(ceilf(time_left))
-	time_label.text = "%d:%02d" % [seconds / 60, seconds % 60]
+	time_label.text = "%d:%02d" % [floori(seconds / 60.0), seconds % 60]
 	time_label.add_theme_color_override("font_color",
 		WARNING_COLOR if time_left <= warning_time else NORMAL_COLOR)
 
 
+## Shows the share of "tasks" group nodes that are complete, e.g. "67%".
+func _update_tasks_label() -> void:
+	var tasks := get_tree().get_nodes_in_group("tasks")
+	if tasks.is_empty():
+		tasks_label.text = "100%"
+		return
+	var done := 0
+	for task in tasks:
+		if task.is_task_complete():
+			done += 1
+	tasks_label.text = "%d%%" % floori(100.0 * done / tasks.size())
+
+
 func _win() -> void:
+	_won = true
 	time_label.add_theme_color_override("font_color", WIN_COLOR)
-	next_shift_button.show()
-	_show_end_screen("Shift Complete", "Every task got done. Nice work.", WIN_COLOR, "Play Again")
-	next_shift_button.grab_focus()
+	tasks_label.add_theme_color_override("font_color", WIN_COLOR)
+	if LevelManager.has_next_level():
+		next_shift_button.show()
+		_show_end_screen("Shift Complete", "Every task got done. Nice work.", WIN_COLOR, "Main Menu")
+		next_shift_button.grab_focus()
+	else:
+		next_shift_button.hide()
+		_show_end_screen("All Shifts Complete", "That was the last shift. Great work!", WIN_COLOR, "Main Menu")
 	all_tasks_completed.emit()
 
 
@@ -118,12 +142,13 @@ func _show_end_screen(title: String, subtitle: String, color: Color, button_text
 	get_tree().paused = true
 
 
-## Placeholder: there's only one shift so far, so this doesn't go anywhere yet.
 func _next_shift() -> void:
-	print("Next shift: not implemented yet")
+	LevelManager.go_to_next_level()
 
 
-func _restart() -> void:
-	get_tree().paused = false
-	DialogueUI.close()
-	get_tree().reload_current_scene()
+# The end button is Retry after a fail and Main Menu after a win.
+func _on_end_button_pressed() -> void:
+	if _won:
+		LevelManager.go_to_main_menu()
+	else:
+		LevelManager.restart_level()

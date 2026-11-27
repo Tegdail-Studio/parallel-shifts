@@ -40,6 +40,9 @@ const CHOICES_PER_SET := 3
 @export_multiline var dialogue_text: String = "Can't talk long, I've got welding to do." # shown when he has his mask on
 @export_multiline var unmasked_text: String = "What? I'm busy here." # shown above the choices when his mask is off
 
+## Loops while the player is talking to Alan.
+@export var welding_sound: AudioStream = preload("res://assets/sounds/sfx_welding.mp3")
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var activity_bubble: ActivityBubble = $ActivityBubble
 
@@ -49,6 +52,7 @@ var in_conversation: bool = false
 var _current_set: Array[int] = []
 # Correct lines not offered yet, so all of them come up before any repeats.
 var _unused_correct: Array[int] = []
+var _welding_player := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
@@ -56,6 +60,8 @@ func _ready() -> void:
 	add_to_group("tasks")
 	animated_sprite.play("idle")
 	_update_mask_visuals()
+	_welding_player.stream = _looping(welding_sound)
+	add_child(_welding_player)
 
 
 func interact(player: Node2D) -> void:
@@ -73,6 +79,8 @@ func start_conversation(player: Node2D) -> void:
 		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
 	else:
 		animated_sprite.scale.x = abs(animated_sprite.scale.x)
+  
+  _welding_player.play()
 	
 	if wearing_mask:
 		DialogueUI.open(conversation_portrait, dialogue_text)
@@ -86,6 +94,7 @@ func start_conversation(player: Node2D) -> void:
 func end_conversation() -> void:
 	in_conversation = false
 	activity_bubble.visible = true
+	_welding_player.stop()
 	if DialogueUI.choice_selected.is_connected(_on_choice_selected):
 		DialogueUI.choice_selected.disconnect(_on_choice_selected)
 	DialogueUI.close()
@@ -154,6 +163,16 @@ func _current_portrait() -> Texture2D:
 	if wearing_mask or unmasked_portrait == null:
 		return conversation_portrait
 	return unmasked_portrait
+
+
+# A copy of the sound set to loop, so the shared imported file isn't changed.
+func _looping(sound: AudioStream) -> AudioStream:
+	if sound == null:
+		return null
+	var copy := sound.duplicate() as AudioStream
+	if "loop" in copy:
+		copy.loop = true
+	return copy
 
 
 func _update_mask_visuals() -> void:

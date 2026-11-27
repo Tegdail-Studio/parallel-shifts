@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="14_hv37u"]
 [ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="14_mdiry"]
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="8_timer"]
+[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -218,7 +219,9 @@ theme_override_font_sizes/font_size = 32
 text = "Stamina: "
 script = ExtResource("7_yv1nw")
 
-[node name="ShiftTimer" parent="." unique_id=1297648899 instance=ExtResource("8_timer")]
+[node name="ShiftTimer" parent="HUD" unique_id=1297648899 instance=ExtResource("8_timer")]
+
+[node name="PauseMenu" parent="HUD" unique_id=355722841 instance=ExtResource("pause_menu")]
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("4_wbup1")]
 position = Vector2(-57, 23)
