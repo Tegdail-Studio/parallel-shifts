@@ -77,8 +77,8 @@ script = ExtResource("1_3u0tr")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=431297646]
 texture_filter = 1
 use_parent_material = true
-position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_m0imb")
+offset = Vector2(-0.5, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2129650047]
 shape = SubResource("CapsuleShape2D_4ji2o")

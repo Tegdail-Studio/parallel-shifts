@@ -65,18 +65,23 @@ func _ready() -> void:
 
 
 func interact(player: Node2D) -> void:
-	if in_conversation:
-		end_conversation()
-	else:
+	if not in_conversation:
 		start_conversation(player)
+	else:
+		end_conversation()
 
 
 func start_conversation(player: Node2D) -> void:
 	in_conversation = true
 	activity_bubble.visible = false
 	# Turn to face the player.
-	animated_sprite.flip_h = player.global_position.x < global_position.x
-	_welding_player.play()
+	if player.global_position.x < global_position.x:
+		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
+	else:
+		animated_sprite.scale.x = abs(animated_sprite.scale.x)
+  
+  _welding_player.play()
+	
 	if wearing_mask:
 		DialogueUI.open(conversation_portrait, dialogue_text)
 	else:
@@ -173,6 +178,5 @@ func _looping(sound: AudioStream) -> AudioStream:
 func _update_mask_visuals() -> void:
 	activity_bubble.show_alert = not wearing_mask
 
-
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _shifted) -> void:
 	material = texture

@@ -22,9 +22,9 @@ func _process(_delta: float) -> void:
 		animated_sprite.stop()
 
 	if velocity.x < 0:
-		animated_sprite.flip_h = true
+		animated_sprite.scale.x = -abs(animated_sprite.scale.x)
 	elif velocity.x > 0:
-		animated_sprite.flip_h = false
+		animated_sprite.scale.x = abs(animated_sprite.scale.x)
 
 
 func _physics_process(delta: float) -> void:
@@ -54,5 +54,5 @@ func _start_idle() -> void:
 	_timer = randf_range(idle_time_range.x, idle_time_range.y)
 
 
-func _on_shift_state_shift(texture: ShaderMaterial) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, _shifted) -> void:
 	material = texture
