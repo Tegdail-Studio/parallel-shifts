@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_rrmy7"]
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="7_5wxwo"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="10_kka8i"]
-[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rmxng"]
 shader = ExtResource("2_xge2b")
@@ -88,6 +88,6 @@ position = Vector2(-9, 68)
 [node name="TruckFuel2" parent="Tasks" unique_id=1055127621 instance=ExtResource("10_kka8i")]
 position = Vector2(39, 52)
 
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="YouAreAnIdiotSandwichKai/Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="YouAreAnIdiotSandwichKai/Player" method="_on_shift_state_shift"]
-[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]

@@ -3,10 +3,9 @@ extends Control
 ## Main menu: big title, Play, and a placeholder button, with Matt on the left and the main
 ## character on the right. There's no Quit button because the game ships as a web build.
 
-@onready var title_label: Label = $Title
-@onready var play_button: Button = $Buttons/PlayButton
-@onready var placeholder_button: Button = $Buttons/PlaceholderButton
-
+@export var title_label: Label
+@export var play_button: Button
+@export var placeholder_button: Button
 
 func _ready() -> void:
 	title_label.text = ProjectSettings.get_setting("application/config/name", "Game Off 2026")

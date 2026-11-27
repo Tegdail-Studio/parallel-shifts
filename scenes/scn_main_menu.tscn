@@ -1,9 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dsof5rahfaqep"]
 
-[ext_resource type="Script" path="res://scripts/s_main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cvpc40dwswem2" path="res://scripts/s_main_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
 [ext_resource type="Texture2D" uid="uid://cohc4337km57y" path="res://assets/sprites/ss_matt.png" id="3_matt"]
 [ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="4_player"]
+[ext_resource type="Script" uid="uid://bbo2n1w1ree5o" path="res://scenes/s_main_menu_quit_button.gd" id="5_2on03"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_matt"]
 atlas = ExtResource("3_matt")
@@ -13,7 +14,7 @@ region = Rect2(0, 0, 16, 16)
 atlas = ExtResource("4_player")
 region = Rect2(0, 0, 16, 16)
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=359915966 node_paths=PackedStringArray("title_label", "play_button", "placeholder_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,8 +22,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
+title_label = NodePath("Title")
+play_button = NodePath("Buttons/PlayButton")
+placeholder_button = NodePath("Buttons/PlaceholderButton")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1958951740]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.08, 0.1, 1)
 
-[node name="Matt" type="TextureRect" parent="."]
+[node name="Matt" type="TextureRect" parent="." unique_id=202325529]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 4
@@ -46,7 +50,7 @@ texture = SubResource("AtlasTexture_matt")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MainCharacter" type="TextureRect" parent="."]
+[node name="MainCharacter" type="TextureRect" parent="." unique_id=2041527043]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 6
@@ -65,7 +69,7 @@ expand_mode = 1
 stretch_mode = 5
 flip_h = true
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1539197371]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -80,7 +84,7 @@ text = "Game Off 2026"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=596500147]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -96,16 +100,24 @@ grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="Buttons"]
+[node name="PlayButton" type="Button" parent="Buttons" unique_id=1678974999]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 56
 text = "Play"
 
-[node name="PlaceholderButton" type="Button" parent="Buttons"]
+[node name="PlaceholderButton" type="Button" parent="Buttons" unique_id=1588956135]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 56
 text = "Placeholder"
+
+[node name="QuitButton" type="Button" parent="Buttons" unique_id=1328983836]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 56
+text = "Quit"
+script = ExtResource("5_2on03")

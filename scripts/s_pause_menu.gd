@@ -7,11 +7,11 @@ extends CanvasLayer
 ##
 ## It won't open while something else already has the tree paused (e.g. the shift end screen).
 
-@onready var shift_label: Label = $Overlay/Content/ShiftLabel
-@onready var resume_button: Button = $Overlay/Content/Buttons/ResumeButton
-@onready var restart_button: Button = $Overlay/Content/Buttons/RestartButton
-@onready var main_menu_button: Button = $Overlay/Content/Buttons/MainMenuButton
-@onready var quit_button: Button = $Overlay/Content/Buttons/QuitButton
+@export var shift_label: Label
+@export var resume_button: Button
+@export var restart_button: Button
+@export var main_menu_button: Button
+@export var quit_button: Button
 
 
 func _ready() -> void:
