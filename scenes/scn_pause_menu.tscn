@@ -1,15 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://6k775qeykwhw"]
 
-[ext_resource type="Script" path="res://scripts/s_pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" uid="uid://ldo3smnckcip" path="res://scripts/s_pause_menu.gd" id="1_pause"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1296177113 node_paths=PackedStringArray("shift_label", "resume_button", "restart_button", "main_menu_button", "quit_button")]
 layer = 30
-visible = false
 script = ExtResource("1_pause")
+shift_label = NodePath("Overlay/Content/ShiftLabel")
+resume_button = NodePath("Overlay/Content/Buttons/ResumeButton")
+restart_button = NodePath("Overlay/Content/Buttons/RestartButton")
+main_menu_button = NodePath("Overlay/Content/Buttons/MainMenuButton")
+quit_button = NodePath("Overlay/Content/Buttons/QuitButton")
 
-[node name="Overlay" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="Overlay" type="ColorRect" parent="." unique_id=928804460]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.08, 0.1, 0.85)
 
-[node name="Content" type="VBoxContainer" parent="Overlay"]
+[node name="Content" type="VBoxContainer" parent="Overlay" unique_id=1530943740]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -33,48 +36,48 @@ grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Title" type="Label" parent="Overlay/Content"]
+[node name="Title" type="Label" parent="Overlay/Content" unique_id=1685194069]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 96
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="ShiftLabel" type="Label" parent="Overlay/Content"]
+[node name="ShiftLabel" type="Label" parent="Overlay/Content" unique_id=1615120419]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Shift 1"
 horizontal_alignment = 1
 
-[node name="Buttons" type="VBoxContainer" parent="Overlay/Content"]
+[node name="Buttons" type="VBoxContainer" parent="Overlay/Content" unique_id=916560737]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="ResumeButton" type="Button" parent="Overlay/Content/Buttons"]
+[node name="ResumeButton" type="Button" parent="Overlay/Content/Buttons" unique_id=127206399]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Resume"
 
-[node name="RestartButton" type="Button" parent="Overlay/Content/Buttons"]
+[node name="RestartButton" type="Button" parent="Overlay/Content/Buttons" unique_id=1428584585]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Restart Shift"
 
-[node name="MainMenuButton" type="Button" parent="Overlay/Content/Buttons"]
+[node name="MainMenuButton" type="Button" parent="Overlay/Content/Buttons" unique_id=238461102]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="Overlay/Content/Buttons"]
+[node name="QuitButton" type="Button" parent="Overlay/Content/Buttons" unique_id=1018622938]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
