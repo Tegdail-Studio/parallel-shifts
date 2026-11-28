@@ -16,7 +16,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	# Keep running while the tree is paused so the menu can take input.
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hide()
 	resume_button.pressed.connect(close)
 	restart_button.pressed.connect(LevelManager.restart_level)
@@ -50,8 +50,10 @@ func open() -> void:
 	show()
 	get_tree().paused = true
 	resume_button.grab_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func close() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hide()
 	get_tree().paused = false
