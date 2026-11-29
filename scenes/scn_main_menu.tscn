@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
 [ext_resource type="Texture2D" uid="uid://cohc4337km57y" path="res://assets/sprites/ss_matt.png" id="3_matt"]
 [ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="4_player"]
-[ext_resource type="Script" uid="uid://bbo2n1w1ree5o" path="res://scenes/s_main_menu_quit_button.gd" id="5_2on03"]
+[ext_resource type="Script" uid="uid://bbo2n1w1ree5o" path="res://scripts/s_main_menu_quit_button.gd" id="5_2on03"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_matt"]
 atlas = ExtResource("3_matt")
