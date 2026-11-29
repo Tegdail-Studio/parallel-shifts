@@ -53,6 +53,12 @@ func interact(player: Node2D) -> void:
 		_fueling_player = player
 
 
+## Once fueling has started (or finished) there's nothing left to do here,
+## so the player won't target the truck or see the interact prompt over it.
+func can_interact() -> bool:
+	return not is_fueling and not is_fueled
+
+
 func start_fueling() -> void:
 	is_fueling = true
 	fuel_timer.start(fuel_time)
