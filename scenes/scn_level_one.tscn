@@ -80,6 +80,7 @@ script = ExtResource("5_vcuxx")
 shift_duration = 30.0
 
 [node name="PauseMenu" parent="HUD" unique_id=1372571604 instance=ExtResource("pause_menu")]
+process_mode = 3
 
 [node name="Tasks" type="Node" parent="." unique_id=595464030]
 

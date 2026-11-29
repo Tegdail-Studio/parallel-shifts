@@ -5,6 +5,7 @@
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1296177113 node_paths=PackedStringArray("shift_label", "resume_button", "restart_button", "main_menu_button", "quit_button")]
 layer = 30
+visible = false
 script = ExtResource("1_pause")
 shift_label = NodePath("Overlay/Content/ShiftLabel")
 resume_button = NodePath("Overlay/Content/Buttons/ResumeButton")
