@@ -17,6 +17,14 @@ var talking_to: Node2D = null
 ## The truck the player is currently fueling, if any. Movement is locked while set.
 var fueling_at: Node2D = null
 
+@export_group("Interact Prompt")
+## Shown next to whatever the player can currently interact with.
+@export var interact_key_texture: Texture2D = preload("res://assets/sprites/s_interact_key.png")
+## Where the prompt sits relative to the interactable's position.
+@export var interact_key_offset: Vector2 = Vector2.ZERO
+## Size of the prompt (1 = the sprite's full 16x16 size).
+@export var interact_key_scale: float = 0.5
+
 @export_group("Footsteps")
 ## Loops while the player walks.
 @export var walk_sound: AudioStream = preload("res://assets/sounds/sfx_walk.mp3")
@@ -33,8 +41,16 @@ var stamina: float = 100.0
 
 var _walk_player := AudioStreamPlayer.new()
 var _run_player := AudioStreamPlayer.new()
+var _interact_key := Sprite2D.new()
 
 func _ready() -> void:
+	_interact_key.texture = interact_key_texture
+	_interact_key.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_interact_key.scale = Vector2.ONE * interact_key_scale
+	_interact_key.top_level = true # position in world space, not relative to the player
+	_interact_key.z_index = 100
+	_interact_key.hide()
+	add_child(_interact_key)
 	if stamina_bar:
 		stamina_bar_original_text = stamina_bar.text
 	else:
@@ -84,6 +100,18 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	_update_footsteps(input_vector != Vector2.ZERO, running)
+	_update_interact_key()
+
+
+## Shows the interact key next to the closest interactable in range, but only
+## while the player isn't already busy with something.
+func _update_interact_key() -> void:
+	var target: Node2D = null
+	if not is_movement_locked():
+		target = _find_interact_target()
+	_interact_key.visible = target != null
+	if target:
+		_interact_key.global_position = target.global_position + interact_key_offset
 
 ## Plays the run loop while sprinting, the walk loop while walking, and nothing while still.
 func _update_footsteps(moving: bool, running: bool) -> void:
@@ -138,6 +166,8 @@ func _find_interact_target() -> Node2D:
 		var to_npc: Vector2 = npc.global_position - global_position
 		var dist := to_npc.length()
 		if dist > best_dist:
+			continue
+		if npc.has_method("can_interact") and not npc.can_interact():
 			continue
 		if dist > 0.0 and facing.dot(to_npc / dist) < facing_tolerance:
 			continue
