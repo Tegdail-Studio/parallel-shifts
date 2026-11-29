@@ -70,6 +70,7 @@ text = "Stamina: "
 script = ExtResource("5_1w1as")
 
 [node name="ShiftTimer" parent="HUD" unique_id=1369344444 instance=ExtResource("6_vx54p")]
+shift_duration = 20.0
 
 [node name="PauseMenu" parent="HUD" unique_id=1975589162 instance=ExtResource("pause_menu")]
 
