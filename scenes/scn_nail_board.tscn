@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b7nailbrd0wam"]
+
+[ext_resource type="Script" path="res://scripts/s_nail_board.gd" id="1_board"]
+[ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="2_bubble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sp_hammer.png" id="3_hammer"]
+[ext_resource type="Script" path="res://scripts/s_nail_minigame.gd" id="4_minigame"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="5_font"]
+
+[node name="NailBoard" type="Node2D"]
+script = ExtResource("1_board")
+
+[node name="ActivityBubble" parent="." instance=ExtResource("2_bubble")]
+visible = false
+position = Vector2(0, -32)
+icon_texture = ExtResource("3_hammer")
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Center" type="CenterContainer" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="Menu/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="NailGame" type="Control" parent="Menu/Center/Layout"]
+texture_filter = 1
+custom_minimum_size = Vector2(720, 720)
+layout_mode = 2
+script = ExtResource("4_minigame")
+
+[node name="ProgressLabel" type="Label" parent="Menu/Center/Layout"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 40
+text = "Nails: 0 / 10"
+horizontal_alignment = 1

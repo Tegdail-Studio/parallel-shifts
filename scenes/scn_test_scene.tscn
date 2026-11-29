@@ -10,13 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="5_alan"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_20721"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="6_cable"]
+[ext_resource type="PackedScene" uid="uid://b7nailbrd0wam" path="res://scenes/scn_nail_board.tscn" id="6_nails"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="7_ofklw"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="7_truck"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="7_yv1nw"]
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="8_timer"]
 [ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="14_hv37u"]
 [ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="14_mdiry"]
-[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
@@ -90,6 +91,9 @@ motion_mode = 1
 
 [node name="CableBox" parent="Tasks" unique_id=400269080 instance=ExtResource("6_cable")]
 position = Vector2(24, -32)
+
+[node name="NailBoard" parent="Tasks" unique_id=754757824 instance=ExtResource("6_nails")]
+position = Vector2(64, -32)
 
 [node name="Alan" parent="Tasks" unique_id=31040471 instance=ExtResource("5_alan")]
 position = Vector2(63, 27)
