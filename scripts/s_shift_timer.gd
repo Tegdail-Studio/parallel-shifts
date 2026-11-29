@@ -111,6 +111,7 @@ func _update_tasks_label() -> void:
 
 
 func _win() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_won = true
 	time_label.add_theme_color_override("font_color", WIN_COLOR)
 	tasks_label.add_theme_color_override("font_color", WIN_COLOR)
@@ -125,6 +126,7 @@ func _win() -> void:
 
 
 func _fail() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	running = false
 	next_shift_button.hide()
 	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, "Retry")

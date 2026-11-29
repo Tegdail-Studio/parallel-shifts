@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="8_timer"]
 [ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="14_hv37u"]
 [ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="14_mdiry"]
-[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xvt70"]
 shader = ExtResource("1_wbup1")
