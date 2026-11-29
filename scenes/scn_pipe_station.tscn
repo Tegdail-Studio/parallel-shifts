@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="2_bubble"]
 [ext_resource type="Texture2D" uid="uid://x7o73owb2hnn" path="res://assets/sprites/ss_pipes.png" id="3_pipes"]
 [ext_resource type="Script" path="res://scripts/s_pipe_minigame.gd" id="4_minigame"]
-[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="5_font"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pipe"]
 atlas = ExtResource("3_pipes")
@@ -50,9 +49,3 @@ custom_minimum_size = Vector2(768, 432)
 layout_mode = 2
 script = ExtResource("4_minigame")
 
-[node name="HintLabel" type="Label" parent="Menu/Center/Layout"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_font")
-theme_override_font_sizes/font_size = 28
-text = "WASD / mouse: pick a pipe   F / click: turn it   Esc: leave"
-horizontal_alignment = 1
