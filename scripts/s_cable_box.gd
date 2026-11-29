@@ -35,6 +35,7 @@ func interact(_player: Node2D) -> void:
 
 
 func open_menu() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	menu_open = true
 	activity_bubble.visible = false
 	if not is_fixed:
@@ -44,6 +45,7 @@ func open_menu() -> void:
 
 
 func close_menu() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	menu_open = false
 	activity_bubble.visible = not is_fixed
 	menu.hide()

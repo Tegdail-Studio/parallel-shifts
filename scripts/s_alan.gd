@@ -72,6 +72,7 @@ func interact(player: Node2D) -> void:
 
 
 func start_conversation(player: Node2D) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	in_conversation = true
 	activity_bubble.visible = false
 	# Turn to face the player.
@@ -91,6 +92,7 @@ func start_conversation(player: Node2D) -> void:
 
 
 func end_conversation() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	in_conversation = false
 	activity_bubble.visible = true
 	_welding_player.stop()
