@@ -12,6 +12,13 @@ signal fixed(nail_board: Node)
 ## Emitted when this task is finished. The shift timer listens for it to check for a win.
 signal task_completed(task: Node)
 
+## How far above this task its speech bubble sits, in pixels (to the tip of the tail).
+@export var bubble_height: float = 32.0:
+	set(value):
+		bubble_height = value
+		if is_node_ready():
+			activity_bubble.position.y = -value
+
 @onready var activity_bubble: Node2D = $ActivityBubble
 @onready var menu: CanvasLayer = $Menu
 @onready var nail_game: Control = $Menu/Center/Layout/NailGame
@@ -25,6 +32,7 @@ var _mouse_mode_before: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 func _ready() -> void:
 	add_to_group("interactable")
 	add_to_group("tasks")
+	activity_bubble.position.y = -bubble_height
 	menu.hide()
 	nail_game.completed.connect(_on_nails_completed)
 	nail_game.progress_changed.connect(_on_progress_changed)

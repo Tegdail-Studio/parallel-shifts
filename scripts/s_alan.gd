@@ -42,6 +42,12 @@ const CHOICES_PER_SET := 3
 
 ## Loops while the player is talking to Alan.
 @export var welding_sound: AudioStream = preload("res://assets/sounds/sfx_welding.mp3")
+## How far above this task its speech bubble sits, in pixels (to the tip of the tail).
+@export var bubble_height: float = 8.0:
+	set(value):
+		bubble_height = value
+		if is_node_ready():
+			activity_bubble.position.y = -value
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var activity_bubble: ActivityBubble = $ActivityBubble
@@ -58,6 +64,7 @@ var _welding_player := AudioStreamPlayer.new()
 func _ready() -> void:
 	add_to_group("interactable")
 	add_to_group("tasks")
+	activity_bubble.position.y = -bubble_height
 	animated_sprite.play("idle")
 	_update_mask_visuals()
 	_welding_player.stream = _looping(welding_sound)

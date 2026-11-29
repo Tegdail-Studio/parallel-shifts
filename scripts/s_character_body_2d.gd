@@ -7,7 +7,7 @@ extends CharacterBody2D
 @export var stamina_regen_per_second: float
 @export var stamina_regen_cooldown: float
 
-@export var interact_range: float = 20.0 ## max distance to an NPC to talk to them
+@export var interact_range: float = 26.0 ## max distance to an NPC to talk to them
 @export_range(0.0, 1.0) var facing_tolerance: float = 0.5 ## how directly you must face the NPC (1 = exactly)
 
 ## Direction the player last moved in; used to decide what they're facing.
