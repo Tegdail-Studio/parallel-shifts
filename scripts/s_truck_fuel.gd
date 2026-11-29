@@ -14,6 +14,13 @@ signal task_completed(task: Node)
 ## Loops while the truck is being fueled.
 @export var fueling_sound: AudioStream = preload("res://assets/sounds/sfx_fueling.mp3")
 
+## How far above this task its speech bubble sits, in pixels (to the tip of the tail).
+@export var bubble_height: float = 16.0:
+	set(value):
+		bubble_height = value
+		if is_node_ready():
+			activity_bubble.position.y = -value
+
 @onready var activity_bubble: Node2D = $ActivityBubble
 @onready var countdown_label: Label = $TextAnchor/CountdownLabel
 @onready var fuel_timer: Timer = $FuelTimer
@@ -27,6 +34,7 @@ var _fueling_sound_player := AudioStreamPlayer.new()
 func _ready() -> void:
 	add_to_group("interactable")
 	add_to_group("tasks")
+	activity_bubble.position.y = -bubble_height
 	fuel_timer.one_shot = true
 	fuel_timer.timeout.connect(_on_fuel_timer_timeout)
 	if fueling_sound:
