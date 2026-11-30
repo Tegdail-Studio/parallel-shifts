@@ -63,6 +63,7 @@ stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=323850310]
 zoom = Vector2(10, 10)
+limit_enabled = false
 limit_left = -96
 limit_top = -96
 limit_right = 112
