@@ -48,7 +48,7 @@ texture_filter = 1
 use_parent_material = true
 tile_set = ExtResource("6_m2bmd")
 
-[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("7_mffoi")]
+[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_mffoi")]
 position = Vector2(8, -8)
 motion_mode = 1
 speed = 50
@@ -56,10 +56,10 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
-stamina_bar = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
 zoom = Vector2(10, 10)
+limit_enabled = false
 limit_left = -96
 limit_top = -96
 limit_right = 112
@@ -108,7 +108,13 @@ position = Vector2(25, -9)
 
 [node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
 script = ExtResource("19_7kg1h")
-player = NodePath("")
+player = NodePath("../Player")
 
 [node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("20_wm6dk")]
 position = Vector2(-64, -16)
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
