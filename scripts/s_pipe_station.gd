@@ -30,7 +30,6 @@ const MOVE_ACTIONS := {
 @onready var activity_bubble: Node2D = $ActivityBubble
 @onready var menu: CanvasLayer = $Menu
 @onready var pipe_game: Control = $Menu/Center/Layout/PipeGame
-@onready var hint_label: Label = $Menu/Center/Layout/HintLabel
 
 var menu_open: bool = false
 var is_fixed: bool = false
@@ -61,7 +60,6 @@ func open_menu() -> void:
 	activity_bubble.visible = false
 	if not is_fixed:
 		pipe_game.reset()
-		hint_label.text = "WASD / mouse: pick a pipe   F / click: turn it   Esc: leave"
 	_mouse_mode_before = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_process(true)
@@ -113,7 +111,6 @@ func _process(_delta: float) -> void:
 
 func _on_pipes_completed() -> void:
 	is_fixed = true
-	hint_label.text = "Water's flowing!   F: leave"
 	print("Pipe station: water flows from A to B")
 	fixed.emit(self)
 	task_completed.emit(self)
