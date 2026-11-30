@@ -1,16 +1,16 @@
 extends Control
 
-## Main menu: big title, Play, and a placeholder button, with Matt on the left and the main
+## Main menu: big title, Play, and Tutorial, with Matt on the left and the main
 ## character on the right. There's no Quit button because the game ships as a web build.
 
 @export var title_label: Label
 @export var play_button: Button
-@export var placeholder_button: Button
+@export var tutorial_button: Button
 
 func _ready() -> void:
 	title_label.text = ProjectSettings.get_setting("application/config/name", "Game Off 2026")
 	play_button.pressed.connect(LevelManager.restart_game)
-	placeholder_button.pressed.connect(_on_placeholder_pressed)
+	tutorial_button.pressed.connect(LevelManager.go_to_tutorial)
 	play_button.grab_focus()
 	_set_background_audio(false)
 
@@ -24,7 +24,3 @@ func _exit_tree() -> void:
 func _set_background_audio(on: bool) -> void:
 	MusicPlayer.stream_paused = not on
 	AmbientSounds.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
-
-
-func _on_placeholder_pressed() -> void:
-	print("Placeholder button: not hooked up yet")

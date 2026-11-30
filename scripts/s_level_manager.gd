@@ -12,6 +12,8 @@ extends Node
 signal level_changed(index: int)
 
 const MAIN_MENU := "res://scenes/scn_main_menu.tscn"
+## Not one of the LEVELS, so finishing it and pressing Next Shift goes on to level one.
+const TUTORIAL := "res://scenes/scn_tutorial.tscn"
 
 const LEVELS: Array[String] = [
 	"res://scenes/scn_level_one.tscn",
@@ -69,6 +71,12 @@ func restart_game() -> void:
 func go_to_main_menu() -> void:
 	current_index = -1
 	_change_scene(MAIN_MENU)
+
+
+## Used by the main menu's Tutorial button.
+func go_to_tutorial() -> void:
+	current_index = -1
+	_change_scene(TUTORIAL)
 
 
 func _change_scene(path: String) -> void:
