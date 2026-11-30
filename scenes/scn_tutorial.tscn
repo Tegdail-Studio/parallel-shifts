@@ -51,7 +51,7 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAD8//3/AQAGAAMAAAA=")
 tile_set = ExtResource("6_q36xn")
 
-[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_uehiy")]
+[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("7_uehiy")]
 position = Vector2(-96, -8)
 motion_mode = 1
 speed = 50
@@ -59,6 +59,7 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
+stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
 zoom = Vector2(10, 10)
