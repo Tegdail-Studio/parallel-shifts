@@ -1,13 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dpddayq1r2ulp"]
 
-[ext_resource type="Script" path="res://scripts/s_shift_timer.gd" id="1_timer"]
+[ext_resource type="Script" uid="uid://bphnjw21fsl3e" path="res://scripts/s_shift_timer.gd" id="1_timer"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
 
-[node name="ShiftTimer" type="CanvasLayer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g76b"]
+bg_color = Color(0.078431375, 0.078431375, 0.101960786, 0.8509804)
+
+[sub_resource type="Theme" id="Theme_157g2"]
+default_font = ExtResource("2_font")
+default_font_size = 40
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_3g76b")
+
+[node name="ShiftTimer" type="CanvasLayer" unique_id=182416475 node_paths=PackedStringArray("confirmation_dialog")]
 layer = 20
 script = ExtResource("1_timer")
+confirmation_dialog = NodePath("EndScreen/ConfirmationDialog")
 
-[node name="TopBar" type="HBoxContainer" parent="."]
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=986601472]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -20,7 +29,7 @@ mouse_filter = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="TimeLabel" type="Label" parent="TopBar"]
+[node name="TimeLabel" type="Label" parent="TopBar" unique_id=1473441301]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
 theme_override_constants/outline_size = 12
@@ -30,7 +39,7 @@ text = "1:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TasksLabel" type="Label" parent="TopBar"]
+[node name="TasksLabel" type="Label" parent="TopBar" unique_id=250034828]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
 theme_override_constants/outline_size = 12
@@ -40,9 +49,8 @@ text = "0%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EndScreen" type="ColorRect" parent="."]
+[node name="EndScreen" type="ColorRect" parent="." unique_id=1813375554]
 visible = false
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -50,7 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.08, 0.1, 0.85)
 
-[node name="Content" type="VBoxContainer" parent="EndScreen"]
+[node name="Content" type="VBoxContainer" parent="EndScreen" unique_id=1109488626]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -66,7 +74,7 @@ grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Title" type="Label" parent="EndScreen/Content"]
+[node name="Title" type="Label" parent="EndScreen/Content" unique_id=1255136625]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.2, 0.15, 1)
 theme_override_fonts/font = ExtResource("2_font")
@@ -74,19 +82,19 @@ theme_override_font_sizes/font_size = 96
 text = "Shift Failed"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="EndScreen/Content"]
+[node name="Subtitle" type="Label" parent="EndScreen/Content" unique_id=1440111147]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "You ran out of time."
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="EndScreen/Content"]
+[node name="Buttons" type="HBoxContainer" parent="EndScreen/Content" unique_id=709634863]
 layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="NextShiftButton" type="Button" parent="EndScreen/Content/Buttons"]
+[node name="NextShiftButton" type="Button" parent="EndScreen/Content/Buttons" unique_id=637558431]
 visible = false
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
@@ -94,9 +102,25 @@ theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Next Shift"
 
-[node name="EndButton" type="Button" parent="EndScreen/Content/Buttons"]
+[node name="EndButton" type="Button" parent="EndScreen/Content/Buttons" unique_id=1154165736]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Retry"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="EndScreen" unique_id=2127903661]
+transparent_bg = true
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(521, 132)
+unresizable = true
+borderless = true
+transparent = true
+theme = SubResource("Theme_157g2")
+ok_button_text = "Yes"
+dialog_text = "Are you sure about that?"
+cancel_button_text = "No"
+
+[connection signal="canceled" from="EndScreen/ConfirmationDialog" to="." method="_on_confirmation_dialog_canceled"]
+[connection signal="confirmed" from="EndScreen/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
