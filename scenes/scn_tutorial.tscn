@@ -1,0 +1,127 @@
+[gd_scene format=4 uid="uid://d3exy5036hles"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_kegr2"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_djyej"]
+[ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="3_qxvs5"]
+[ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_o3jpy"]
+[ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_tpybe"]
+[ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_q36xn"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_uehiy"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_1ifpb"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_ltrpu"]
+[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="10_mp4yy"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="11_k45nm"]
+[ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="13_etky5"]
+[ext_resource type="PackedScene" uid="uid://b7nailbrd0wam" path="res://scenes/scn_nail_board.tscn" id="14_hrdf6"]
+[ext_resource type="PackedScene" uid="uid://bpipest4t10n" path="res://scenes/scn_pipe_station.tscn" id="15_d63w8"]
+[ext_resource type="PackedScene" uid="uid://bvalvest8qte1" path="res://scenes/scn_valve_station.tscn" id="16_1r63y"]
+[ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="17_pbyfk"]
+[ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="18_d26am"]
+[ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="19_ct5eq"]
+[ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="20_3tn7m"]
+[ext_resource type="PackedScene" path="res://scenes/scn_juan.tscn" id="21_juan"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
+shader = ExtResource("2_djyej")
+
+[node name="Level Template" type="Node2D" unique_id=494241954]
+
+[node name="ShiftState" type="Node" parent="." unique_id=1816652293]
+script = ExtResource("1_kegr2")
+shifted_shader = SubResource("ShaderMaterial_hpg3q")
+
+[node name="World" type="Node2D" parent="." unique_id=1489907530]
+script = ExtResource("3_qxvs5")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=2008054903]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD4//r/AQAAAAAAAAD5//r/AQABAAAAAAD6//r/AQABAAAAAAD7//r/AQABAAAAAAD8//r/AQABAAAAAAD9//r/AQABAAAAAAD+//r/AQABAAAAAAD///r/AQABAAAAAAAAAPr/AQABAAAAAAABAPr/AQABAAAAAAACAPr/AQABAAAAAAADAPr/AQABAAAAAAAEAPr/AQABAAAAAAAFAPr/AQABAAAAAAAGAPr/AQABAAAAAAAHAPr/AQABAAAAAAAIAPr/AQABAAAAAAAJAPr/AQABAAAAAAAKAPr/AQABAAAAAAALAPr/AQABAAAAAAAMAPr/AQABAAAAAAANAPr/AQABAAAAAAAOAPr/AQABAAAAAAAPAPr/AQABAAAAAAAQAPr/AQABAAAAAAASAPr/AQABAAAAAAATAPr/AQABAAAAAAAUAPr/AQABAAAAAAARAPr/AQABAAAAAAAVAPr/AQACAAAAAAAVAPv/AQACAAEAAAAVAPz/AQACAAIAAAAVAP3/AQACAAEAAAAVAP7/AQACAAEAAAAVAP//AQACAAIAAAAVAAAAAQACAAEAAAAVAAEAAQACAAIAAAAVAAIAAQACAAEAAAAVAAMAAQACAAMAAAAUAAMAAQABAAMAAAATAAMAAQABAAMAAAASAAMAAQABAAMAAAARAAMAAQABAAMAAAAQAAMAAQABAAMAAAAPAAMAAQABAAMAAAAOAAMAAQABAAMAAAANAAMAAQABAAMAAAAMAAMAAQABAAMAAAALAAMAAQABAAMAAAAKAAMAAQABAAMAAAAJAAMAAQABAAMAAAAIAAMAAQABAAMAAAAHAAMAAQABAAMAAAAGAAMAAQABAAMAAAAFAAMAAQABAAMAAAAEAAMAAQABAAMAAAD6/wMAAQABAAMAAAD7/wMAAQABAAMAAAD8/wMAAQABAAMAAAD9/wMAAQABAAMAAAD+/wMAAQABAAMAAAD//wMAAQABAAMAAAAAAAMAAQABAAMAAAABAAMAAQABAAMAAAACAAMAAQABAAMAAAADAAMAAQABAAMAAAD5/wMAAQABAAMAAAD4/wMAAQAAAAMAAAD4//v/AQAAAAEAAAD4//z/AQAAAAEAAAD4//3/AQAAAAIAAAD4//7/AQAAAAEAAAD4////AQAAAAEAAAD4/wAAAQAAAAEAAAD4/wEAAQAAAAIAAAD4/wIAAQAAAAIAAAD5//v/AQABAAIAAAD6//v/AQADAAMAAAD7//v/AQADAAAAAAD8//v/AQABAAEAAAD9//v/AQADAAEAAAD+//v/AQADAAAAAAD///v/AQADAAEAAAAAAPv/AQADAAEAAAABAPv/AQADAAIAAAACAPv/AQADAAIAAAADAPv/AQADAAMAAAAEAPv/AQABAAEAAAAFAPv/AQADAAMAAAAGAPv/AQABAAEAAAAHAPv/AQADAAIAAAAIAPv/AQADAAAAAAAJAPv/AQABAAEAAAAKAPv/AQADAAEAAAALAPv/AQADAAAAAAAMAPv/AQADAAIAAAANAPv/AQADAAMAAAAOAPv/AQADAAEAAAAPAPv/AQABAAEAAAAQAPv/AQABAAIAAAARAPv/AQADAAEAAAASAPv/AQABAAIAAAATAPv/AQABAAEAAAAUAPv/AQABAAEAAAAUAPz/AQADAAMAAAAUAP3/AQADAAIAAAAUAP7/AQADAAEAAAATAP3/AQADAAIAAAATAPz/AQADAAIAAAASAPz/AQABAAEAAAASAP3/AQADAAIAAAARAP7/AQABAAEAAAASAP7/AQABAAIAAAATAP7/AQADAAIAAAAQAP7/AQADAAIAAAAPAP7/AQADAAEAAAAQAP3/AQABAAEAAAARAP3/AQADAAMAAAARAPz/AQABAAIAAAAQAPz/AQADAAAAAAAPAPz/AQADAAAAAAAPAP3/AQADAAMAAAAOAP3/AQADAAMAAAANAP3/AQADAAMAAAAMAP3/AQABAAEAAAAOAPz/AQADAAMAAAALAP3/AQABAAIAAAAKAP3/AQADAAIAAAALAPz/AQADAAAAAAAMAPz/AQADAAIAAAANAPz/AQADAAAAAAAKAPz/AQADAAAAAAAJAPz/AQADAAMAAAAIAPz/AQADAAIAAAAHAP3/AQABAAEAAAAIAP3/AQABAAEAAAAJAP7/AQADAAEAAAAKAP7/AQADAAAAAAALAP7/AQADAAIAAAAMAP7/AQADAAEAAAANAP7/AQADAAEAAAAOAP7/AQADAAAAAAAIAP7/AQABAAIAAAAHAP7/AQABAAIAAAAGAP7/AQADAAAAAAAFAP7/AQADAAIAAAAEAP7/AQADAAIAAAADAP7/AQADAAIAAAACAP7/AQABAAIAAAABAP7/AQABAAEAAAAAAP7/AQABAAEAAAD///7/AQADAAEAAAD+//7/AQADAAEAAAD9//7/AQABAAEAAAD8//7/AQADAAEAAAD7//7/AQADAAMAAAD6//7/AQADAAAAAAD5//7/AQABAAEAAAD5//z/AQADAAIAAAD6//z/AQABAAIAAAD7//z/AQADAAMAAAD7//3/AQADAAAAAAD6//3/AQABAAEAAAD5//3/AQADAAMAAAD8//3/AQABAAIAAAD9//3/AQADAAIAAAD+//3/AQABAAEAAAD+//z/AQADAAEAAAD9//z/AQADAAMAAAD8//z/AQABAAEAAAD///z/AQADAAMAAAAAAPz/AQADAAIAAAABAPz/AQADAAMAAAACAPz/AQADAAEAAAADAPz/AQABAAEAAAAEAPz/AQADAAMAAAAFAPz/AQADAAIAAAAGAPz/AQADAAIAAAAHAPz/AQABAAIAAAAFAP3/AQADAAAAAAAEAP3/AQABAAEAAAADAP3/AQADAAAAAAACAP3/AQABAAIAAAABAP3/AQABAAEAAAAAAP3/AQADAAMAAAD///3/AQADAAAAAAAGAP3/AQADAAIAAAD5////AQABAAIAAAD5/wAAAQADAAAAAAD5/wEAAQADAAIAAAD5/wIAAQADAAMAAAD6/wIAAQADAAEAAAD7/wIAAQABAAEAAAD8/wIAAQABAAEAAAD9/wIAAQADAAIAAAD+/wIAAQABAAEAAAD//wIAAQABAAEAAAAAAAIAAQABAAEAAAABAAIAAQADAAAAAAACAAIAAQADAAEAAAADAAIAAQADAAMAAAAEAAIAAQABAAEAAAAFAAIAAQADAAAAAAAGAAIAAQABAAIAAAAHAAIAAQADAAMAAAAIAAIAAQADAAMAAAAJAAIAAQADAAAAAAAKAAIAAQADAAMAAAALAAIAAQADAAMAAAAMAAIAAQADAAMAAAANAAIAAQABAAIAAAAOAAIAAQADAAAAAAAPAAIAAQADAAMAAAAQAAIAAQADAAAAAAARAAIAAQABAAIAAAASAAIAAQADAAMAAAATAAIAAQADAAEAAAAUAAIAAQADAAEAAAAUAAEAAQADAAIAAAAUAAAAAQADAAEAAAAUAP//AQABAAEAAAATAP//AQADAAIAAAASAP//AQABAAIAAAARAP//AQABAAIAAAAQAP//AQABAAIAAAAPAP//AQADAAIAAAAOAP//AQADAAAAAAANAP//AQADAAEAAAAMAP//AQABAAEAAAALAP//AQADAAIAAAAKAP//AQABAAEAAAAJAP//AQADAAAAAAAIAP//AQABAAIAAAAHAP//AQADAAMAAAAGAP//AQADAAIAAAAFAP//AQADAAAAAAAEAP//AQADAAIAAAADAP//AQADAAIAAAACAP//AQABAAIAAAABAP//AQADAAIAAAAAAP//AQADAAAAAAD/////AQADAAEAAAD+////AQADAAMAAAD9////AQABAAIAAAD8////AQADAAIAAAD7////AQADAAEAAAD7/wAAAQADAAMAAAD6/wAAAQADAAAAAAD6////AQABAAIAAAD6/wEAAQADAAAAAAD7/wEAAQADAAMAAAD8/wEAAQADAAMAAAD9/wEAAQABAAIAAAD+/wEAAQABAAEAAAD//wEAAQADAAMAAAAAAAEAAQADAAMAAAABAAEAAQADAAIAAAACAAEAAQADAAIAAAADAAEAAQADAAMAAAABAAAAAQADAAMAAAAAAAAAAQADAAAAAAD//wAAAQADAAAAAAD+/wAAAQABAAIAAAD9/wAAAQADAAAAAAD8/wAAAQABAAIAAAACAAAAAQADAAEAAAADAAAAAQADAAIAAAAEAAAAAQABAAEAAAAFAAAAAQADAAIAAAAGAAAAAQADAAAAAAAHAAAAAQABAAEAAAAIAAAAAQABAAIAAAAJAAAAAQABAAIAAAAKAAAAAQADAAEAAAALAAAAAQABAAIAAAAMAAAAAQADAAEAAAANAAAAAQADAAAAAAAOAAAAAQABAAIAAAAPAAAAAQABAAIAAAAQAAAAAQABAAEAAAAQAAEAAQADAAMAAAARAAEAAQADAAEAAAASAAEAAQADAAMAAAATAAEAAQADAAAAAAATAAAAAQABAAIAAAASAAAAAQADAAAAAAARAAAAAQADAAMAAAAOAAEAAQABAAIAAAANAAEAAQADAAAAAAAMAAEAAQADAAMAAAALAAEAAQABAAIAAAAKAAEAAQADAAIAAAAJAAEAAQADAAAAAAAIAAEAAQADAAAAAAAHAAEAAQADAAAAAAAGAAEAAQABAAEAAAAFAAEAAQADAAEAAAAEAAEAAQABAAIAAAAPAAEAAQADAAAAAAAJAP3/AQADAAMAAAA=")
+tile_set = ExtResource("4_o3jpy")
+
+[node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=1950628910]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD/////AAAEAAAAAAAAAP//AAAEAAAAAAAAAP7/AAAEAAAAAAD///7/AAAEAAAAAAABAP7/AAAEAAAAAAABAP//AAAEAAAAAAACAP7/AAAEAAAAAAACAP//AAAEAAAAAAADAP7/AAAEAAAAAAADAP//AAAEAAAAAAA=")
+tile_set = ExtResource("5_tpybe")
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=790574182]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD8//3/AQAGAAMAAAA=")
+tile_set = ExtResource("6_q36xn")
+
+[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_uehiy")]
+position = Vector2(-96, -8)
+motion_mode = 1
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
+offset = Vector2(0, -35)
+zoom = Vector2(10, 10)
+limit_enabled = false
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=896195519]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("8_1ifpb")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("9_ltrpu")
+
+[node name="ShiftTimer" parent="HUD" unique_id=217732675 instance=ExtResource("10_mp4yy")]
+shift_duration = 600.0
+
+[node name="PauseMenu" parent="HUD" unique_id=1296177113 instance=ExtResource("11_k45nm")]
+
+[node name="Tasks" type="Node" parent="." unique_id=1673942905]
+
+[node name="CableBox" parent="Tasks" unique_id=479318421 instance=ExtResource("13_etky5")]
+position = Vector2(49, 0)
+
+[node name="NailBoard" parent="Tasks" unique_id=307070245 instance=ExtResource("14_hrdf6")]
+position = Vector2(4, -2)
+
+[node name="PipeStation" parent="Tasks" unique_id=686099189 instance=ExtResource("15_d63w8")]
+position = Vector2(100, -1)
+
+[node name="ValveStation" parent="Tasks" unique_id=1619458977 instance=ExtResource("16_1r63y")]
+position = Vector2(149, -2)
+
+[node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("17_pbyfk")]
+position = Vector2(197, -8)
+
+[node name="TruckFuel" parent="Tasks" unique_id=179799494 instance=ExtResource("18_d26am")]
+position = Vector2(-56, -26)
+
+[node name="Juan" parent="." unique_id=480276162 node_paths=PackedStringArray("player", "tasks", "shift_state") instance=ExtResource("21_juan")]
+position = Vector2(-76, -8)
+player = NodePath("../Player")
+tasks = [NodePath("../Tasks/TruckFuel"), NodePath("../Tasks/NailBoard"), NodePath("../Tasks/CableBox"), NodePath("../Tasks/PipeStation"), NodePath("../Tasks/ValveStation"), NodePath("../Tasks/Alan"), NodePath("../OverworldObjects/DirtPile")]
+shift_state = NodePath("../ShiftState")
+
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
+script = ExtResource("19_ct5eq")
+player = NodePath("../Player")
+
+[node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("20_3tn7m")]
+position = Vector2(282, -16)
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Juan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]

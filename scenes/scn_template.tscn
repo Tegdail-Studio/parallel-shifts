@@ -58,6 +58,7 @@ stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
+offset = Vector2(0, -35)
 zoom = Vector2(10, 10)
 limit_enabled = false
 limit_left = -96

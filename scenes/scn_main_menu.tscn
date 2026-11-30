@@ -14,7 +14,7 @@ region = Rect2(0, 0, 16, 16)
 atlas = ExtResource("4_player")
 region = Rect2(0, 0, 16, 16)
 
-[node name="MainMenu" type="Control" unique_id=359915966 node_paths=PackedStringArray("title_label", "play_button", "placeholder_button")]
+[node name="MainMenu" type="Control" unique_id=359915966 node_paths=PackedStringArray("title_label", "play_button", "tutorial_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_vertical = 2
 script = ExtResource("1_menu")
 title_label = NodePath("Title")
 play_button = NodePath("Buttons/PlayButton")
-placeholder_button = NodePath("Buttons/PlaceholderButton")
+tutorial_button = NodePath("Buttons/TutorialButton")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1958951740]
 layout_mode = 1
@@ -107,12 +107,12 @@ theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 56
 text = "Play"
 
-[node name="PlaceholderButton" type="Button" parent="Buttons" unique_id=1588956135]
+[node name="TutorialButton" type="Button" parent="Buttons" unique_id=1588956135]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 56
-text = "Placeholder"
+text = "Tutorial"
 
 [node name="QuitButton" type="Button" parent="Buttons" unique_id=1328983836]
 custom_minimum_size = Vector2(400, 0)

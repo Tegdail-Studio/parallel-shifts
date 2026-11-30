@@ -11,7 +11,7 @@
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_guldt"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_nr8se"]
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_vx54p"]
-[ext_resource type="PackedScene" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_guldt"]
 shader = ExtResource("2_7pu8f")
@@ -50,6 +50,7 @@ stamina_regen_cooldown = 1.0
 stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1314002297]
+offset = Vector2(0, -35)
 zoom = Vector2(10, 10)
 limit_left = -96
 limit_top = -96
@@ -82,7 +83,7 @@ position = Vector2(63, 27)
 [node name="Alan2" parent="Tasks" unique_id=269206754 instance=ExtResource("3_ox5ts")]
 position = Vector2(-53, -34)
 
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan2" method="_on_shift_state_shift"]
-[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
