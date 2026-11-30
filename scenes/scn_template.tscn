@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://ccx2yf43bs25y"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_gpcho"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_qp7th"]
+[ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="3_55nbq"]
+[ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_cslwb"]
+[ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_at0of"]
+[ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_m2bmd"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_mffoi"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_owiki"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_b0gwn"]
+[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="10_3nles"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="11_4gbj3"]
+[ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="12_4nnn1"]
+[ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="13_ydyct"]
+[ext_resource type="PackedScene" uid="uid://b7nailbrd0wam" path="res://scenes/scn_nail_board.tscn" id="14_0qre6"]
+[ext_resource type="PackedScene" uid="uid://bpipest4t10n" path="res://scenes/scn_pipe_station.tscn" id="15_y8f74"]
+[ext_resource type="PackedScene" uid="uid://bvalvest8qte1" path="res://scenes/scn_valve_station.tscn" id="16_yxb0n"]
+[ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="17_gar05"]
+[ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="18_oac00"]
+[ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="19_7kg1h"]
+[ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="20_wm6dk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
+shader = ExtResource("2_qp7th")
+
+[node name="Level Template" type="Node2D" unique_id=494241954]
+
+[node name="ShiftState" type="Node" parent="." unique_id=1816652293]
+script = ExtResource("1_gpcho")
+shifted_shader = SubResource("ShaderMaterial_hpg3q")
+
+[node name="World" type="Node2D" parent="." unique_id=1489907530]
+script = ExtResource("3_55nbq")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=2008054903]
+texture_filter = 1
+use_parent_material = true
+tile_set = ExtResource("4_cslwb")
+
+[node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=1950628910]
+texture_filter = 1
+use_parent_material = true
+tile_set = ExtResource("5_at0of")
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=790574182]
+texture_filter = 1
+use_parent_material = true
+tile_set = ExtResource("6_m2bmd")
+
+[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_mffoi")]
+position = Vector2(8, -8)
+motion_mode = 1
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
+zoom = Vector2(10, 10)
+limit_enabled = false
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=896195519]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("8_owiki")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("9_b0gwn")
+
+[node name="ShiftTimer" parent="HUD" unique_id=217732675 instance=ExtResource("10_3nles")]
+
+[node name="PauseMenu" parent="HUD" unique_id=1296177113 instance=ExtResource("11_4gbj3")]
+
+[node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("12_4nnn1")]
+position = Vector2(-23, -57)
+motion_mode = 1
+
+[node name="Tasks" type="Node" parent="." unique_id=1673942905]
+
+[node name="CableBox" parent="Tasks" unique_id=479318421 instance=ExtResource("13_ydyct")]
+position = Vector2(60, 0)
+
+[node name="NailBoard" parent="Tasks" unique_id=307070245 instance=ExtResource("14_0qre6")]
+position = Vector2(-23, 36)
+
+[node name="PipeStation" parent="Tasks" unique_id=686099189 instance=ExtResource("15_y8f74")]
+position = Vector2(95, 0)
+
+[node name="ValveStation" parent="Tasks" unique_id=1619458977 instance=ExtResource("16_yxb0n")]
+position = Vector2(-22, -1)
+
+[node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("17_gar05")]
+position = Vector2(161, -8)
+
+[node name="TruckFuel" parent="Tasks" unique_id=179799494 instance=ExtResource("18_oac00")]
+position = Vector2(25, -9)
+
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
+script = ExtResource("19_7kg1h")
+player = NodePath("../Player")
+
+[node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("20_wm6dk")]
+position = Vector2(-64, -16)
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
