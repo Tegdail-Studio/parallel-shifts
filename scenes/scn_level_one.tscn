@@ -57,7 +57,6 @@ stamina_regen_cooldown = 1.0
 stamina_bar = NodePath("../../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="YouAreAnIdiotSandwichKai/Player" unique_id=922969901]
-offset = Vector2(0, -35)
 zoom = Vector2(10, 10)
 limit_left = -96
 limit_top = -96
