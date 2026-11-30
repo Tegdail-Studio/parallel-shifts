@@ -50,7 +50,6 @@ stamina_regen_cooldown = 1.0
 stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1314002297]
-offset = Vector2(0, -35)
 zoom = Vector2(10, 10)
 limit_left = -96
 limit_top = -96
@@ -58,6 +57,7 @@ limit_right = 112
 limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.28
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2075716436]
 
