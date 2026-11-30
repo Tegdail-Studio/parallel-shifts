@@ -18,6 +18,9 @@ const TUTORIAL := "res://scenes/scn_tutorial.tscn"
 const LEVELS: Array[String] = [
 	"res://scenes/scn_level_one.tscn",
 	"res://scenes/scn_level_two.tscn",
+	"res://scenes/scn_level_three.tscn",
+	"res://scenes/scn_level_four.tscn",
+	"res://scenes/scn_level_five.tscn",
 ]
 
 ## Index into LEVELS of the level being played, or -1 if the current scene isn't a listed level.

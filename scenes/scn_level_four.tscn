@@ -1,0 +1,136 @@
+[gd_scene format=4 uid="uid://crqj8q65log0l"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_flot4"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_o5kro"]
+[ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="3_oa517"]
+[ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_fp23h"]
+[ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_7u3h0"]
+[ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_24jkq"]
+[ext_resource type="Texture2D" uid="uid://x7o73owb2hnn" path="res://assets/sprites/ss_pipes.png" id="7_bsfo2"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="8_lbyij"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="9_18uan"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="10_m4m4y"]
+[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="11_ia4yb"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="12_5eupk"]
+[ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="14_hjwvu"]
+[ext_resource type="PackedScene" uid="uid://b7nailbrd0wam" path="res://scenes/scn_nail_board.tscn" id="15_j3k7w"]
+[ext_resource type="PackedScene" uid="uid://bpipest4t10n" path="res://scenes/scn_pipe_station.tscn" id="16_jssnb"]
+[ext_resource type="PackedScene" uid="uid://b4alan7npc0w1" path="res://scenes/scn_alan.tscn" id="18_qb8g4"]
+[ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="19_76ctv"]
+[ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="20_l3urd"]
+[ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="21_ydnn1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
+shader = ExtResource("2_o5kro")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_slq85"]
+texture = ExtResource("7_bsfo2")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_m0imb"]
+sources/0 = SubResource("TileSetAtlasSource_slq85")
+
+[node name="Level Template" type="Node2D" unique_id=494241954]
+
+[node name="ShiftState" type="Node" parent="." unique_id=1816652293]
+script = ExtResource("1_flot4")
+shifted_shader = SubResource("ShaderMaterial_hpg3q")
+
+[node name="World" type="Node2D" parent="." unique_id=1489907530]
+script = ExtResource("3_oa517")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=2008054903]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AADy//P/AQAAAAAAAAAEAPP/AQACAAAAAAAEAAEAAQACAAMAAAADAAEAAQABAAMAAAACAAEAAQABAAMAAAABAAEAAQABAAMAAAAAAAEAAQABAAMAAAD//wEAAQABAAMAAAD+/wEAAQABAAMAAAD9/wEAAQABAAMAAAD8/wEAAQABAAMAAAD7/wEAAQABAAMAAAD6/wEAAQABAAMAAAD5/wEAAQABAAMAAAD4/wEAAQABAAMAAAD3/wEAAQABAAMAAAD2/wEAAQABAAMAAAD1/wEAAQABAAMAAAD0/wEAAQABAAMAAADy/wEAAQAAAAMAAADz/wEAAQABAAMAAADy//T/AQAAAAEAAADy//X/AQAAAAIAAADy//b/AQAAAAEAAADy//f/AQAAAAIAAADy//j/AQAAAAEAAADy//n/AQAAAAEAAADy//r/AQAAAAEAAADy//v/AQAAAAEAAADy//z/AQAAAAIAAADy//3/AQAAAAEAAADy//7/AQAAAAIAAADy////AQAAAAEAAADy/wAAAQAAAAIAAAAEAPT/AQACAAEAAAAEAPX/AQACAAEAAAAEAPb/AQACAAIAAAAEAPf/AQACAAEAAAAEAPj/AQACAAIAAAAEAPn/AQACAAIAAAAEAPr/AQACAAEAAAAEAPv/AQACAAEAAAAEAPz/AQACAAIAAAAEAP3/AQACAAIAAAAEAP7/AQACAAEAAAAEAP//AQACAAIAAAAEAAAAAQACAAIAAADz//P/AQABAAAAAAD0//P/AQABAAAAAAD1//P/AQABAAAAAAD2//P/AQABAAAAAAD3//P/AQABAAAAAAD4//P/AQABAAAAAAD5//P/AQABAAAAAAD6//P/AQABAAAAAAD7//P/AQABAAAAAAD8//P/AQABAAAAAAD9//P/AQABAAAAAAD+//P/AQABAAAAAAD///P/AQABAAAAAAAAAPP/AQABAAAAAAABAPP/AQABAAAAAAACAPP/AQABAAAAAAADAPP/AQABAAAAAADz//T/AQADAAEAAAD0//T/AQABAAEAAAD1//T/AQADAAIAAAD2//T/AQADAAIAAAD3//T/AQABAAEAAAD4//T/AQADAAIAAAD5//T/AQABAAEAAAD6//T/AQADAAAAAAD7//T/AQADAAMAAAD8//T/AQADAAEAAAD9//T/AQADAAMAAAD+//T/AQADAAAAAAD///T/AQADAAEAAAAAAPT/AQADAAMAAAABAPT/AQABAAEAAAACAPT/AQADAAEAAAADAPT/AQABAAEAAAADAPX/AQADAAIAAAADAPb/AQABAAIAAAADAPf/AQABAAIAAAADAPj/AQADAAEAAAADAPn/AQADAAIAAAADAPr/AQABAAEAAAADAPv/AQADAAAAAAADAPz/AQABAAEAAAADAP3/AQADAAIAAAADAP7/AQADAAIAAAADAP//AQADAAEAAAADAAAAAQABAAIAAAACAAAAAQABAAEAAAABAAAAAQABAAIAAAAAAAAAAQADAAAAAAD//wAAAQADAAEAAAD+/wAAAQADAAEAAAD9/wAAAQADAAAAAAD8/wAAAQADAAIAAAD7/wAAAQABAAIAAAD6/wAAAQADAAMAAAD5/wAAAQADAAMAAAD4/wAAAQADAAMAAAD3/wAAAQADAAMAAAD2/wAAAQABAAIAAAD1/wAAAQADAAAAAAD0/wAAAQADAAAAAADz/wAAAQADAAIAAADz////AQADAAIAAADz//7/AQADAAEAAADz//3/AQABAAIAAADz//z/AQABAAIAAAD0//z/AQADAAMAAAD0//v/AQADAAAAAAD0//r/AQADAAMAAAD0//n/AQABAAEAAADz//n/AQADAAEAAADz//j/AQABAAEAAADz//f/AQADAAMAAADz//b/AQABAAIAAADz//X/AQABAAEAAADz//r/AQADAAIAAADz//v/AQADAAIAAAD0//X/AQADAAIAAAD1//X/AQABAAEAAAD2//X/AQABAAEAAAD3//X/AQABAAEAAAD4//X/AQADAAIAAAD5//X/AQABAAIAAAD6//X/AQABAAEAAAD7//X/AQABAAIAAAD8//X/AQADAAIAAAD9//X/AQABAAEAAAD+//X/AQABAAIAAAD///X/AQADAAEAAAAAAPX/AQADAAEAAAABAPX/AQABAAEAAAACAPX/AQABAAIAAAACAPb/AQADAAEAAAACAPf/AQADAAEAAAACAPj/AQADAAMAAAACAPn/AQABAAIAAAACAPr/AQABAAIAAAACAPv/AQABAAIAAAACAPz/AQADAAIAAAACAP3/AQABAAIAAAACAP7/AQADAAIAAAACAP//AQADAAAAAAABAP//AQABAAIAAAAAAP//AQADAAEAAAD/////AQABAAEAAAD+////AQADAAIAAAD9////AQADAAAAAAD8////AQABAAIAAAD7////AQADAAEAAAD6////AQABAAEAAAD5////AQADAAEAAAD4////AQABAAIAAAD3////AQABAAEAAAD2////AQADAAMAAAD1////AQABAAIAAAD0////AQADAAIAAAD0//7/AQABAAEAAAD0//3/AQADAAEAAAD1//7/AQADAAMAAAD1//3/AQABAAEAAAD1//z/AQABAAIAAAD1//v/AQABAAIAAAD1//r/AQADAAIAAAD1//n/AQABAAEAAAD0//j/AQABAAIAAAD1//j/AQADAAAAAAD1//f/AQADAAEAAAD0//f/AQABAAIAAAD0//b/AQADAAEAAAD1//b/AQADAAAAAAD2//b/AQADAAEAAAD3//b/AQADAAMAAAD4//b/AQABAAIAAAD5//b/AQADAAAAAAD6//b/AQADAAIAAAD7//b/AQADAAMAAAD8//b/AQADAAMAAAD9//b/AQABAAEAAAD+//b/AQADAAEAAAD///b/AQADAAAAAAAAAPb/AQADAAMAAAABAPb/AQADAAAAAAABAPf/AQADAAAAAAABAPj/AQADAAMAAAABAPn/AQADAAIAAAABAPr/AQABAAEAAAABAPv/AQADAAAAAAABAPz/AQADAAMAAAABAP3/AQADAAAAAAABAP7/AQADAAEAAAAAAP7/AQADAAAAAAD///7/AQADAAEAAAD+//7/AQABAAEAAAD9//7/AQADAAAAAAD8//7/AQADAAEAAAD7//7/AQABAAIAAAD6//7/AQABAAEAAAD5//7/AQABAAEAAAD4//7/AQADAAIAAAD3//7/AQABAAEAAAD2//7/AQADAAAAAAD2//3/AQADAAMAAAD2//z/AQABAAIAAAD2//v/AQABAAIAAAD2//r/AQABAAIAAAD2//n/AQADAAIAAAD2//j/AQADAAEAAAD2//f/AQABAAIAAAD3//f/AQADAAMAAAD4//f/AQADAAEAAAD5//f/AQADAAIAAAD6//f/AQADAAMAAAD7//f/AQADAAEAAAD8//f/AQABAAIAAAD9//f/AQADAAMAAAD+//f/AQADAAIAAAD///f/AQADAAMAAAAAAPf/AQABAAEAAAAAAPj/AQADAAMAAAAAAPn/AQADAAMAAAAAAPr/AQABAAIAAAAAAPv/AQABAAEAAAAAAPz/AQADAAAAAAAAAP3/AQADAAIAAAD///3/AQADAAEAAAD+//3/AQADAAAAAAD9//3/AQADAAAAAAD8//3/AQADAAAAAAD7//3/AQADAAAAAAD6//3/AQADAAAAAAD5//3/AQABAAEAAAD4//3/AQABAAEAAAD4//z/AQADAAIAAAD3//z/AQABAAIAAAD3//3/AQADAAMAAAD3//v/AQABAAIAAAD3//r/AQABAAIAAAD3//n/AQADAAMAAAD3//j/AQADAAAAAAD4//j/AQABAAEAAAD5//j/AQADAAMAAAD6//j/AQADAAIAAAD7//j/AQADAAIAAAD8//j/AQADAAEAAAD9//j/AQADAAEAAAD+//j/AQADAAEAAAD///j/AQADAAEAAAD///n/AQADAAIAAAD///r/AQADAAEAAAD///v/AQADAAEAAAD///z/AQABAAEAAAD+//z/AQABAAIAAAD9//z/AQABAAIAAAD8//z/AQADAAAAAAD7//z/AQADAAAAAAD6//z/AQADAAMAAAD5//z/AQADAAEAAAD5//v/AQADAAMAAAD4//v/AQADAAAAAAD4//r/AQABAAEAAAD5//r/AQADAAIAAAD5//n/AQADAAMAAAD4//n/AQADAAEAAAD6//n/AQABAAIAAAD7//n/AQADAAEAAAD8//n/AQABAAIAAAD9//n/AQADAAEAAAD+//n/AQADAAIAAAD+//r/AQADAAAAAAD9//r/AQADAAAAAAD9//v/AQADAAEAAAD+//v/AQADAAMAAAD8//r/AQADAAIAAAD7//r/AQABAAEAAAD7//v/AQABAAIAAAD8//v/AQABAAIAAAD6//r/AQADAAMAAAD6//v/AQABAAEAAAA=")
+tile_set = ExtResource("4_fp23h")
+
+[node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=1950628910]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD+//z/AAAEAAAAAAD+//v/AAAEAAAAAAD+//r/AAAEAAAAAAD+//T/AAAEAAAAAAD///T/AAAEAAAAAAAAAPT/AAAEAAAAAAABAPT/AAAEAAAAAAACAPT/AAAEAAAAAAD9//r/AAAEAAAAAAD8//r/AAAEAAAAAAD7//r/AAAEAAAAAAD6//r/AAAEAAAAAAD5//r/AAAEAAAAAAD4//r/AAAEAAAAAAD3//r/AAAEAAAAAAD2//r/AAAEAAAAAAD1//r/AAAEAAAAAAD0//r/AAAEAAAAAAD9//T/AAAEAAAAAAD8//T/AAAEAAAAAAD7//T/AAAEAAAAAAD6//T/AAAEAAAAAAD5//T/AAAEAAAAAAD4//T/AAAEAAAAAAD3//T/AAAEAAAAAAD2//T/AAAEAAAAAAD1//T/AAAEAAAAAAD0//T/AAAEAAAAAADz//T/AAAEAAAAAADz//X/AAAEAAAAAADz//b/AAAEAAAAAADz//f/AAAEAAAAAADz//j/AAAEAAAAAADz//r/AAAEAAAAAADz//n/AAAEAAAAAAD+//3/AAAEAAAAAAD///3/AAAEAAAAAAD///7/AAAEAAAAAAD+//7/AAAEAAAAAAD9//v/AAAEAAAAAAD9//z/AAAEAAAAAAD9//3/AAAEAAAAAAD9//7/AAAEAAAAAAACAPX/AAAEAAAAAAACAPb/AAAEAAAAAAACAPf/AAAEAAAAAAACAPj/AAAEAAAAAAACAPn/AAAEAAAAAAACAPr/AAAEAAAAAAACAPv/AAAEAAAAAAACAPz/AAAEAAAAAAACAP3/AAAEAAAAAAACAP7/AAAEAAAAAAA=")
+tile_set = ExtResource("5_7u3h0")
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=790574182]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD5////AQADAAMAAAD3////AQAFAAAAAAD3/wAAAQAFAAEAAAD0//7/AQABAAIAAAD5//n/AQAAAAAAAAD1//z/AQACAAAAAAD9//7/AQAEAAAAAAA=")
+tile_set = ExtResource("6_24jkq")
+
+[node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=1197814109]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD4//n/AAABAAAAAAD3//n/AAAAAAAAAAD2//n/AAAAAAAAAAD1//n/AAAAAAAAAAD0//n/AAAAAAAAAAD8//v/AAAAAAAAAAD7//v/AAAAAAAAAAD6//v/AAAAAAAAAAD5//v/AAAAAAAAAAD4//v/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_m0imb")
+
+[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("8_lbyij")]
+position = Vector2(6, -16)
+motion_mode = 1
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
+zoom = Vector2(10, 10)
+limit_enabled = false
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_vertical_offset = -0.28
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=896195519]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("9_18uan")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("10_m4m4y")
+
+[node name="ShiftTimer" parent="HUD" unique_id=217732675 instance=ExtResource("11_ia4yb")]
+
+[node name="PauseMenu" parent="HUD" unique_id=1296177113 instance=ExtResource("12_5eupk")]
+
+[node name="Tasks" type="Node" parent="." unique_id=1673942905]
+
+[node name="CableBox" parent="Tasks" unique_id=479318421 instance=ExtResource("14_hjwvu")]
+position = Vector2(-32, -184)
+
+[node name="NailBoard" parent="Tasks" unique_id=307070245 instance=ExtResource("15_j3k7w")]
+position = Vector2(-16, -23)
+
+[node name="NailBoard" parent="Tasks/NailBoard" unique_id=2144806663 instance=ExtResource("15_j3k7w")]
+position = Vector2(-128, -159)
+
+[node name="PipeStation" parent="Tasks" unique_id=686099189 instance=ExtResource("16_jssnb")]
+position = Vector2(-96, -69)
+
+[node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("18_qb8g4")]
+position = Vector2(-128, -118)
+
+[node name="TruckFuel" parent="Tasks" unique_id=179799494 instance=ExtResource("19_76ctv")]
+position = Vector2(-105, 5)
+
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
+script = ExtResource("20_l3urd")
+player = NodePath("../Player")
+
+[node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("21_ydnn1")]
+position = Vector2(11, -64)
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]

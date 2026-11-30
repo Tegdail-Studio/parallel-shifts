@@ -13,7 +13,7 @@ signal fixed(nail_board: Node)
 signal task_completed(task: Node)
 
 ## How far above this task its speech bubble sits, in pixels (to the tip of the tail).
-@export var bubble_height: float = 32.0:
+@export var bubble_height: float = 6.4:
 	set(value):
 		bubble_height = value
 		if is_node_ready():
