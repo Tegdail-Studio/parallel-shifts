@@ -25,6 +25,9 @@ const LEVELS: Array[String] = [
 
 ## Index into LEVELS of the level being played, or -1 if the current scene isn't a listed level.
 var current_index: int = -1
+## Seconds the player took to finish each shift this run, keyed by level index.
+## Cleared when a new run starts from shift one.
+var shift_times: Dictionary[int, float] = {}
 
 
 func _ready() -> void:
@@ -65,9 +68,29 @@ func restart_level() -> void:
 	get_tree().reload_current_scene()
 
 
-## Starts again from the first shift.
+## Starts again from the first shift, with a fresh set of shift times.
 func restart_game() -> void:
+	shift_times.clear()
 	go_to_level(0)
+
+
+## Called by the ShiftTimer when the current shift is won.
+func record_shift_time(seconds: float) -> void:
+	if current_index >= 0:
+		shift_times[current_index] = seconds
+
+
+func total_shift_time() -> float:
+	var total := 0.0
+	for seconds in shift_times.values():
+		total += seconds
+	return total
+
+
+## "m:ss" for a number of seconds.
+static func format_time(seconds: float) -> String:
+	var s := int(roundf(seconds))
+	return "%d:%02d" % [floori(s / 60.0), s % 60]
 
 
 ## Used by the ShiftTimer end screen and the pause menu.
