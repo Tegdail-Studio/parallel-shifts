@@ -18,15 +18,16 @@ extends Node2D
 ## done and he's said his goodbye (OUTRO). That way the shift doesn't end the moment the
 ## last real task is finished, before he's covered any steps that come after it.
 
+
 signal conversation_started(npc: Node)
 signal conversation_ended(npc: Node)
 ## Emitted once he's finished the tutorial. The shift timer listens for it to check for a win.
 signal task_completed(task: Node)
 
-const INTRO: Array[String] = [
+var INTRO: Array[String] = [
 	"Hey, look who's back! Good to see you on your feet again. How's the head?",
 	"Boss wants me to walk you through a shift before you're back on your own. Just a refresher, no pressure.",
-	"Walk with {move_up}{move_left}{move_down}{move_right}. Hold {sprint} to hurry, but don't overdo it. You'll run out of breath.",
+	"Walk with {move_up}{move_left}{move_down}{move_right}. Hold %s to hurry, but don't overdo it. You'll run out of breath.",
 	"When you're next to something you can use, press {interact}. A speech bubble over something means it needs doing.",
 	"Get every job done before the clock runs out and that's the shift. Come on, I'll go with you.",
 ]
@@ -127,6 +128,10 @@ var _finished: bool = false
 
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		INTRO[2] = INTRO[2] % "SPACE"
+	else:
+		INTRO[2] = INTRO[2] % "CtRL"
 	add_to_group("interactable")
 	add_to_group("tasks")
 	activity_bubble.position.y = -bubble_height
