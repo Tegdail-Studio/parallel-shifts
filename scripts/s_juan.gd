@@ -1,4 +1,4 @@
-extends Node2D
+extends AnimatableBody2D
 
 ## Juan, the tutorial guide. The player is back at work after medical leave for a
 ## concussion, and Juan walks them through a refresher shift, explaining each task.
@@ -106,8 +106,8 @@ const FALLBACK_LINES: Array[String] = [
 		if is_node_ready():
 			activity_bubble.position.y = -value
 
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var activity_bubble: ActivityBubble = $ActivityBubble
+@export var animated_sprite: AnimatedSprite2D
+@export var activity_bubble: ActivityBubble
 
 var in_conversation: bool = false
 
