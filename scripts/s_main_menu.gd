@@ -11,7 +11,7 @@ func _ready() -> void:
 	title_label.text = ProjectSettings.get_setting("application/config/name", "Game Off 2026")
 	play_button.pressed.connect(LevelManager.restart_game)
 	tutorial_button.pressed.connect(LevelManager.go_to_tutorial)
-	play_button.grab_focus()
+	tutorial_button.grab_focus()
 	_set_background_audio(false)
 
 
