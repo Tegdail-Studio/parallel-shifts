@@ -75,7 +75,10 @@ func make_popup() -> bool:
 func _on_restart_button_pressed() -> void:
 	await make_popup()
 	if was_confirmed:
-		LevelManager.restart_level()
+		if GameMode.hardcore:
+			LevelManager.restart_game()
+		else:
+			LevelManager.restart_level()
 
 
 func _on_main_menu_button_pressed() -> void:
