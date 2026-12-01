@@ -1,0 +1,117 @@
+[gd_scene format=4 uid="uid://qdwlmlxr2dev"]
+
+[ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_ephg4"]
+[ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_73ywu"]
+[ext_resource type="Script" uid="uid://dvhq22t2id10k" path="res://scripts/s_world.gd" id="3_2luyk"]
+[ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_pcasi"]
+[ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_10ciy"]
+[ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_u5use"]
+[ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_d2gi2"]
+[ext_resource type="TileSet" uid="uid://csn1pgsf7jno1" path="res://assets/tilesets/ts_pipes.tres" id="7_tfi5b"]
+[ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_1veu4"]
+[ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_xr1vw"]
+[ext_resource type="PackedScene" uid="uid://dpddayq1r2ulp" path="res://scenes/scn_shift_timer.tscn" id="10_ue6lv"]
+[ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="11_2lb17"]
+[ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="12_01nap"]
+[ext_resource type="PackedScene" uid="uid://bpipest4t10n" path="res://scenes/scn_pipe_station.tscn" id="15_3kghe"]
+[ext_resource type="PackedScene" uid="uid://bvalvest8qte1" path="res://scenes/scn_valve_station.tscn" id="16_r4qlj"]
+[ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="19_tqbxf"]
+[ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="20_3ihd4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
+shader = ExtResource("2_73ywu")
+
+[node name="Level Template" type="Node2D" unique_id=494241954]
+
+[node name="ShiftState" type="Node" parent="." unique_id=1816652293]
+script = ExtResource("1_ephg4")
+shifted_shader = SubResource("ShaderMaterial_hpg3q")
+
+[node name="World" type="Node2D" parent="." unique_id=1489907530]
+script = ExtResource("3_2luyk")
+
+[node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=2008054903]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAGAPr/AQABAAAAAAAGAAIAAQABAAMAAAAFAAIAAQABAAMAAAAEAAIAAQABAAMAAAADAAIAAQABAAMAAAACAAIAAQABAAMAAAABAAIAAQABAAMAAAADAPr/AQABAAAAAAAEAPr/AQABAAAAAAAFAPr/AQABAAAAAAACAPr/AQABAAAAAAABAPr/AQABAAAAAAAHAPr/AQABAAAAAAAIAPr/AQABAAAAAAAJAPr/AQABAAAAAAAKAPr/AQABAAAAAAALAPr/AQABAAAAAAAMAPr/AQABAAAAAAANAPr/AQABAAAAAAAQAPr/AQACAAAAAAAOAPr/AQABAAAAAAAPAPr/AQABAAAAAAAHAAIAAQABAAMAAAAIAAIAAQABAAMAAAAJAAIAAQABAAMAAAAKAAIAAQABAAMAAAALAAIAAQABAAMAAAAMAAIAAQABAAMAAAANAAIAAQABAAMAAAAOAAIAAQABAAMAAAAPAAIAAQABAAMAAAAQAAIAAQACAAMAAAAQAPz/AQACAAEAAAAQAPv/AQACAAIAAAAQAP3/AQACAAIAAAAQAP7/AQACAAIAAAAQAP//AQACAAIAAAAQAAAAAQACAAEAAAAQAAEAAQACAAIAAAAPAPv/AQADAAMAAAAOAPv/AQADAAMAAAANAPv/AQABAAIAAAAMAPv/AQADAAAAAAALAPv/AQADAAIAAAAKAPv/AQABAAIAAAAJAPv/AQADAAIAAAAIAPv/AQABAAIAAAAHAPv/AQABAAEAAAAGAPv/AQADAAAAAAAFAPv/AQADAAIAAAAEAPv/AQABAAIAAAADAPv/AQADAAIAAAACAPv/AQABAAEAAAABAPv/AQABAAEAAAABAAEAAQADAAIAAAACAAEAAQADAAEAAAADAAEAAQADAAMAAAAEAAEAAQABAAIAAAAFAAEAAQADAAEAAAAGAAEAAQADAAIAAAAHAAEAAQADAAAAAAAIAAEAAQADAAMAAAAJAAEAAQADAAEAAAAKAAEAAQABAAIAAAALAAEAAQABAAIAAAAMAAEAAQADAAEAAAANAAEAAQADAAAAAAAOAAEAAQADAAMAAAAPAAEAAQADAAIAAAAPAAAAAQABAAEAAAAPAP//AQADAAMAAAAPAP7/AQADAAEAAAAPAP3/AQABAAIAAAAPAPz/AQABAAEAAAAOAPz/AQADAAEAAAANAPz/AQABAAEAAAAMAPz/AQADAAMAAAALAPz/AQABAAEAAAAKAPz/AQABAAIAAAAJAPz/AQABAAIAAAAIAPz/AQADAAIAAAAHAPz/AQADAAIAAAAGAPz/AQABAAIAAAAFAPz/AQADAAMAAAAEAPz/AQADAAIAAAADAPz/AQADAAEAAAACAPz/AQADAAIAAAABAPz/AQADAAAAAAABAP3/AQADAAIAAAACAP3/AQADAAIAAAADAP3/AQADAAEAAAAEAP3/AQABAAIAAAAFAP3/AQADAAMAAAAGAP3/AQABAAIAAAAHAP3/AQABAAIAAAAIAP3/AQADAAAAAAAJAP3/AQADAAEAAAAKAP3/AQADAAMAAAALAP3/AQADAAEAAAAMAP3/AQADAAIAAAANAP3/AQADAAIAAAAOAP3/AQADAAMAAAAOAP7/AQABAAEAAAANAP7/AQADAAMAAAAMAP7/AQADAAMAAAALAP7/AQABAAEAAAAKAP7/AQADAAEAAAAJAP7/AQADAAMAAAAIAP7/AQABAAEAAAAHAP7/AQABAAIAAAAGAP7/AQADAAIAAAAFAP7/AQADAAEAAAAEAP7/AQABAAIAAAADAP7/AQADAAIAAAACAP7/AQADAAMAAAABAP7/AQADAAAAAAABAP//AQADAAAAAAACAP//AQABAAIAAAADAP//AQABAAEAAAAEAP//AQABAAEAAAAFAP//AQADAAAAAAAGAP//AQADAAEAAAAHAP//AQADAAMAAAAIAP//AQABAAIAAAAJAP//AQADAAEAAAAKAP//AQADAAEAAAALAP//AQADAAEAAAAMAP//AQABAAIAAAANAP//AQADAAAAAAAOAP//AQADAAEAAAAOAAAAAQADAAMAAAANAAAAAQADAAAAAAAMAAAAAQADAAMAAAALAAAAAQADAAMAAAAKAAAAAQADAAIAAAAJAAAAAQADAAAAAAAIAAAAAQADAAIAAAAHAAAAAQADAAMAAAAGAAAAAQADAAMAAAAFAAAAAQADAAMAAAAEAAAAAQABAAEAAAADAAAAAQADAAAAAAACAAAAAQADAAIAAAABAAAAAQADAAEAAAAAAPr/AQAAAAAAAAAAAAIAAQAAAAMAAAAAAPv/AQAAAAIAAAAAAPz/AQAAAAIAAAAAAP3/AQAAAAEAAAAAAP7/AQAAAAIAAAAAAP//AQAAAAEAAAAAAAAAAQAAAAEAAAAAAAEAAQAAAAIAAAA=")
+tile_set = ExtResource("4_pcasi")
+
+[node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=1950628910]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAGAAAAAAAEAAAAAAAGAAEAAAAEAAAAAAAGAP3/AAAEAAAAAAAGAPz/AAAEAAAAAAAGAPv/AAAEAAAAAAA=")
+tile_set = ExtResource("5_10ciy")
+
+[node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=790574182]
+texture_filter = 1
+use_parent_material = true
+tile_set = ExtResource("6_u5use")
+
+[node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=1367783761]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAOAP3/AAAAAAAAAAANAP3/AAAAAAAAAAAMAP3/AAAAAAAAAAALAP3/AAAAAAAAAAAKAP3/AAAAAAAAAAAJAP3/AAAAAAAAAAAIAP3/AAAAAAAAAAAHAP3/AAAAAAAAAAAPAP3/AAABAAAAAAAJAAEAAAACAAAAAAAFAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD+//3/AAAAAAAAAAD9//3/AAAAAAAAAAD8//3/AAAAAAAAAAD7//3/AAAAAAAAAAD6//3/AAAAAAAAAAD5//3/AAAAAAAAAAD4//3/AAAAAAAAAAD3//3/AAAAAAAAAAD2//3/AAAAAAAAAAD1//3/AAAAAAAAAAA=")
+tile_set = ExtResource("7_tfi5b")
+
+[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_d2gi2")]
+position = Vector2(17, -8)
+motion_mode = 1
+speed = 50
+sprint_speed = 80
+stamina_drain_per_second = 20.0
+stamina_regen_per_second = 10.0
+stamina_regen_cooldown = 1.0
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
+zoom = Vector2(10, 10)
+limit_enabled = false
+limit_left = -96
+limit_top = -96
+limit_right = 112
+limit_bottom = 128
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_vertical_offset = -0.28
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
+
+[node name="StaminaBar" type="Label" parent="HUD" unique_id=896195519]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("8_1veu4")
+theme_override_font_sizes/font_size = 32
+text = "Stamina: "
+script = ExtResource("9_xr1vw")
+
+[node name="ShiftTimer" parent="HUD" unique_id=217732675 instance=ExtResource("10_ue6lv")]
+shift_duration = 35.0
+
+[node name="PauseMenu" parent="HUD" unique_id=1296177113 instance=ExtResource("11_2lb17")]
+
+[node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("12_01nap")]
+position = Vector2(153, -65)
+motion_mode = 1
+
+[node name="Tasks" type="Node" parent="." unique_id=1673942905]
+
+[node name="ValveStation" parent="Tasks" unique_id=1619458977 instance=ExtResource("16_r4qlj")]
+position = Vector2(152, 23)
+
+[node name="PipeStation2" parent="Tasks" unique_id=1111928427 instance=ExtResource("15_3kghe")]
+position = Vector2(224, -39)
+
+[node name="PipeStation3" parent="Tasks" unique_id=205884988 instance=ExtResource("15_3kghe")]
+position = Vector2(48, -39)
+
+[node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
+script = ExtResource("19_tqbxf")
+player = NodePath("../Player")
+
+[node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("20_3ihd4")]
+position = Vector2(104, -17)
+
+[connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
+[connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]

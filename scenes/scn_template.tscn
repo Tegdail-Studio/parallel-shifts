@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ccx2yf43bs25y"]
+[gd_scene format=4 uid="uid://ccx2yf43bs25y"]
 
 [ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_gpcho"]
 [ext_resource type="Shader" uid="uid://383ypkch3o08" path="res://shaders/shd_shifted.gdshader" id="2_qp7th"]
@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_at0of"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_m2bmd"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_mffoi"]
+[ext_resource type="TileSet" uid="uid://csn1pgsf7jno1" path="res://assets/tilesets/ts_pipes.tres" id="7_qp7th"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_owiki"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_b0gwn"]
 [ext_resource type="PackedScene" uid="uid://dpddayq1r2ulp" path="res://scenes/scn_shift_timer.tscn" id="10_3nles"]
@@ -36,17 +37,23 @@ script = ExtResource("3_55nbq")
 [node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=2008054903]
 texture_filter = 1
 use_parent_material = true
+tile_map_data = PackedByteArray("AAAOAAEAAQACAAMAAAD1/wEAAQAAAAMAAAD2/wEAAQABAAMAAAD3/wEAAQABAAMAAAD4/wEAAQABAAMAAAD5/wEAAQABAAMAAAD6/wEAAQABAAMAAAD7/wEAAQABAAMAAAD8/wEAAQABAAMAAAD9/wEAAQABAAMAAAD+/wEAAQABAAMAAAD//wEAAQABAAMAAAAAAAEAAQABAAMAAAABAAEAAQABAAMAAAACAAEAAQABAAMAAAADAAEAAQABAAMAAAAEAAEAAQABAAMAAAAFAAEAAQABAAMAAAAGAAEAAQABAAMAAAAHAAEAAQABAAMAAAAIAAEAAQABAAMAAAAJAAEAAQABAAMAAAAKAAEAAQABAAMAAAALAAEAAQABAAMAAAAMAAEAAQABAAMAAAANAAEAAQABAAMAAAAOAP7/AQACAAEAAAAOAP//AQACAAEAAAAOAAAAAQACAAIAAAD1//3/AQAAAAAAAAD1//7/AQAAAAIAAAD1////AQAAAAEAAAD1/wAAAQAAAAEAAAD2//3/AQABAAAAAAD3//3/AQABAAAAAAD4//3/AQABAAAAAAD5//3/AQABAAAAAAD6//3/AQABAAAAAAD7//3/AQABAAAAAAD8//3/AQABAAAAAAD9//3/AQABAAAAAAD+//3/AQABAAAAAAD///3/AQABAAAAAAAAAP3/AQABAAAAAAABAP3/AQABAAAAAAACAP3/AQABAAAAAAADAP3/AQABAAAAAAAEAP3/AQABAAAAAAAFAP3/AQABAAAAAAAGAP3/AQABAAAAAAAHAP3/AQABAAAAAAAIAP3/AQABAAAAAAAJAP3/AQABAAAAAAAKAP3/AQABAAAAAAALAP3/AQABAAAAAAAMAP3/AQABAAAAAAANAP3/AQABAAAAAAANAP7/AQADAAIAAAAMAP7/AQADAAAAAAALAP7/AQADAAAAAAAKAP7/AQABAAEAAAAJAP7/AQADAAMAAAAIAP7/AQADAAAAAAAHAP7/AQABAAEAAAAGAP7/AQABAAEAAAAFAP7/AQABAAIAAAAEAP7/AQADAAIAAAADAP7/AQABAAIAAAACAP7/AQABAAEAAAABAP7/AQABAAIAAAAAAP7/AQABAAIAAAD///7/AQADAAIAAAD+//7/AQADAAIAAAD9//7/AQADAAMAAAD8//7/AQADAAIAAAD7//7/AQABAAEAAAD6//7/AQABAAIAAAD5//7/AQADAAAAAAD4//7/AQABAAEAAAD2//7/AQADAAEAAAD3//7/AQADAAIAAAD3////AQABAAIAAAD3/wAAAQADAAEAAAD2/wAAAQABAAEAAAD2////AQADAAIAAAD4/wAAAQADAAAAAAD4////AQADAAEAAAD5////AQABAAEAAAD5/wAAAQADAAMAAAD6/wAAAQADAAEAAAD6////AQABAAIAAAD7////AQADAAAAAAD7/wAAAQADAAMAAAD8////AQADAAIAAAD9////AQADAAEAAAD9/wAAAQADAAAAAAD8/wAAAQADAAEAAAD+/wAAAQADAAIAAAD+////AQADAAMAAAD/////AQADAAAAAAAAAP//AQADAAMAAAAAAAAAAQABAAEAAAD//wAAAQADAAMAAAABAP//AQADAAMAAAABAAAAAQADAAIAAAACAP//AQADAAMAAAADAP//AQABAAIAAAAEAP//AQADAAEAAAAEAAAAAQADAAIAAAADAAAAAQADAAEAAAAFAP//AQADAAEAAAACAAAAAQADAAMAAAAGAAAAAQADAAEAAAAHAAAAAQADAAEAAAAFAAAAAQABAAIAAAAGAP//AQADAAAAAAAHAP//AQABAAEAAAAIAP//AQABAAIAAAAJAP//AQADAAAAAAAKAAAAAQADAAMAAAAKAP//AQABAAEAAAAIAAAAAQABAAIAAAAJAAAAAQADAAEAAAALAAAAAQADAAMAAAAMAAAAAQADAAMAAAAMAP//AQADAAIAAAANAP//AQADAAAAAAANAAAAAQADAAEAAAALAP//AQABAAEAAAAOAP3/AQACAAAAAAA=")
 tile_set = ExtResource("4_cslwb")
 
 [node name="WallsTiles" type="TileMapLayer" parent="World" unique_id=1950628910]
 texture_filter = 1
 use_parent_material = true
+tile_map_data = PackedByteArray("AAD8/wEAAAAEAAAAAAD8//3/AAAEAAAAAAD7//3/AAAEAAAAAAD7/wEAAAAEAAAAAAD6/wEAAAAEAAAAAAD5/wEAAAAEAAAAAAD4/wEAAAAEAAAAAAD3/wEAAAAEAAAAAAD8/wAAAAAEAAAAAAD6//3/AAAEAAAAAAAEAAAAAAAEAAAAAAAEAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAD7/wAAAAAEAAAAAAD2/wEAAAAEAAAAAAD5//3/AAAEAAAAAAA=")
 tile_set = ExtResource("5_at0of")
 
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=790574182]
 texture_filter = 1
 use_parent_material = true
 tile_set = ExtResource("6_m2bmd")
+
+[node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=1197814109]
+texture_filter = 1
+tile_set = ExtResource("7_qp7th")
 
 [node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_mffoi")]
 position = Vector2(8, -8)
@@ -58,7 +65,6 @@ stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
-offset = Vector2(0, -35)
 zoom = Vector2(10, 10)
 limit_enabled = false
 limit_left = -96
@@ -67,6 +73,7 @@ limit_right = 112
 limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.28
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
 
@@ -84,35 +91,38 @@ script = ExtResource("9_b0gwn")
 [node name="PauseMenu" parent="HUD" unique_id=1296177113 instance=ExtResource("11_4gbj3")]
 
 [node name="Matt" parent="." unique_id=1110276136 instance=ExtResource("12_4nnn1")]
-position = Vector2(-23, -57)
+position = Vector2(-117, -9)
 motion_mode = 1
 
 [node name="Tasks" type="Node" parent="." unique_id=1673942905]
 
 [node name="CableBox" parent="Tasks" unique_id=479318421 instance=ExtResource("13_ydyct")]
-position = Vector2(60, 0)
+position = Vector2(156, -28)
 
 [node name="NailBoard" parent="Tasks" unique_id=307070245 instance=ExtResource("14_0qre6")]
-position = Vector2(-23, 36)
+position = Vector2(127, -28)
 
 [node name="PipeStation" parent="Tasks" unique_id=686099189 instance=ExtResource("15_y8f74")]
-position = Vector2(95, 0)
+position = Vector2(145, -26)
 
 [node name="ValveStation" parent="Tasks" unique_id=1619458977 instance=ExtResource("16_yxb0n")]
-position = Vector2(-22, -1)
+position = Vector2(133, -1)
 
 [node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("17_gar05")]
 position = Vector2(161, -8)
 
 [node name="TruckFuel" parent="Tasks" unique_id=179799494 instance=ExtResource("18_oac00")]
-position = Vector2(25, -9)
+position = Vector2(203, -32)
 
 [node name="OverworldObjects" type="Node2D" parent="." unique_id=341019333 node_paths=PackedStringArray("player")]
 script = ExtResource("19_7kg1h")
 player = NodePath("../Player")
 
 [node name="DirtPile" parent="OverworldObjects" unique_id=325916417 instance=ExtResource("20_wm6dk")]
-position = Vector2(-64, -16)
+position = Vector2(61, -16)
+
+[node name="DirtPile2" parent="OverworldObjects" unique_id=793565623 instance=ExtResource("20_wm6dk")]
+position = Vector2(-72, -16)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
