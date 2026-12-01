@@ -43,6 +43,7 @@ func open(portrait_texture: Texture2D, text: String = "") -> void:
 
 func set_text(text: String) -> void:
 	text_label.text = text
+	voice_player.play()
 
 
 func set_portrait(portrait_texture: Texture2D) -> void:
