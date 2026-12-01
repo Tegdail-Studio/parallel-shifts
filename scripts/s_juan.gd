@@ -75,6 +75,12 @@ const TASK_LINES := {
 	],
 }
 
+## Overrides stand_offset for specific steps, by script file name, where the default
+## puts him in the way.
+const TASK_STAND_OFFSETS := {
+	"s_nail_board.gd": Vector2(-16, 28),
+}
+
 ## Said for a step with no entry in TASK_LINES.
 const FALLBACK_LINES: Array[String] = [
 	"See the speech bubble on this one? Walk up to it and press {interact}.",
@@ -265,6 +271,9 @@ func _advance() -> void:
 	_heard = false
 	if task is Node2D:
 		var offset := shiftable_stand_offset if _is_shiftable(task) else stand_offset
+		var script: Script = task.get_script()
+		if script and TASK_STAND_OFFSETS.has(script.resource_path.get_file()):
+			offset = TASK_STAND_OFFSETS[script.resource_path.get_file()]
 		_target = (task as Node2D).global_position + offset
 	_update_bubble()
 
