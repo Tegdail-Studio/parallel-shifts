@@ -31,6 +31,10 @@ const FAIL_COLOR := Color(0.9, 0.2, 0.15, 1)
 @onready var subtitle_label: Label = $EndScreen/Content/Subtitle
 @onready var end_button: Button = $EndScreen/Content/Buttons/EndButton
 @onready var next_shift_button: Button = $EndScreen/Content/Buttons/NextShiftButton
+@export var confirmation_dialog: AcceptDialog
+
+var was_confirmed: bool
+signal confirmed_state
 
 var time_left: float
 var running: bool = true
@@ -163,9 +167,31 @@ func _next_shift() -> void:
 # The end button is Retry after a fail and Main Menu after a win.
 func _on_end_button_pressed() -> void:
 	if _won:
-		LevelManager.go_to_main_menu()
+		await make_popup()
+		if was_confirmed:
+			LevelManager.go_to_main_menu()
 	elif LevelManager.current_index < 0:
 		# Tutorial / test scenes aren't part of the run, so just reload them.
 		LevelManager.restart_level()
 	else:
 		LevelManager.restart_game()
+
+
+func _on_confirmation_dialog_confirmed() -> void:
+	was_confirmed = true
+	confirmed_state.emit()
+
+
+func _on_confirmation_dialog_canceled() -> void:
+	was_confirmed = false
+	confirmed_state.emit()
+
+func make_popup() -> bool:
+	confirmation_dialog.popup()
+	
+	await confirmed_state
+	
+	if was_confirmed:
+		return true
+	else:
+		return false

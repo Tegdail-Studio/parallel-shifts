@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_uehiy"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_1ifpb"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_ltrpu"]
-[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="10_mp4yy"]
+[ext_resource type="PackedScene" uid="uid://dpddayq1r2ulp" path="res://scenes/scn_shift_timer.tscn" id="10_mp4yy"]
 [ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="11_k45nm"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="13_etky5"]
 [ext_resource type="PackedScene" uid="uid://b7nailbrd0wam" path="res://scenes/scn_nail_board.tscn" id="14_hrdf6"]
@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="18_d26am"]
 [ext_resource type="Script" uid="uid://okne5whyyglr" path="res://scripts/s_overworld_objects.gd" id="19_ct5eq"]
 [ext_resource type="PackedScene" uid="uid://n4o10paw2u6d" path="res://scenes/scn_dirt_pile.tscn" id="20_3tn7m"]
-[ext_resource type="PackedScene" path="res://scenes/scn_juan.tscn" id="21_juan"]
+[ext_resource type="PackedScene" uid="uid://cocabbpx5jua4" path="res://scenes/scn_juan.tscn" id="21_juan"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
 shader = ExtResource("2_djyej")
@@ -51,7 +51,7 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAD8//3/AQAGAAMAAAA=")
 tile_set = ExtResource("6_q36xn")
 
-[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_uehiy")]
+[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("7_uehiy")]
 position = Vector2(-96, -8)
 motion_mode = 1
 speed = 50
@@ -59,6 +59,7 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
+stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
 zoom = Vector2(10, 10)
