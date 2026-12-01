@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_o3jpy"]
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_tpybe"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_q36xn"]
+[ext_resource type="TileSet" uid="uid://csn1pgsf7jno1" path="res://assets/tilesets/ts_pipes.tres" id="7_djyej"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="7_uehiy"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="8_1ifpb"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="9_ltrpu"]
@@ -50,6 +51,12 @@ texture_filter = 1
 use_parent_material = true
 tile_map_data = PackedByteArray("AAD8//3/AQAGAAMAAAA=")
 tile_set = ExtResource("6_q36xn")
+
+[node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=56969725]
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAACAAAAAAAKAP//AAAAAAAAAAALAP//AAABAAAAAAA=")
+tile_set = ExtResource("7_djyej")
 
 [node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("7_uehiy")]
 position = Vector2(-96, -8)
@@ -96,7 +103,6 @@ offset_top = 16.0
 offset_right = -32.0
 offset_bottom = 160.0
 grow_horizontal = 0
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
 theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("8_1ifpb")
