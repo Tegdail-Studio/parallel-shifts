@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ldo3smnckcip" path="res://scripts/s_pause_menu.gd" id="1_pause"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
-[ext_resource type="Script" uid="uid://dh1nskfybdwmf" path="res://scenes/s_restart_button.gd" id="3_uqpf6"]
+[ext_resource type="Script" uid="uid://dh1nskfybdwmf" path="res://scripts/s_restart_button.gd" id="3_uqpf6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g76b"]
 bg_color = Color(0.078431375, 0.078431375, 0.101960786, 0.8509804)

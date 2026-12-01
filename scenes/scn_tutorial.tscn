@@ -126,3 +126,5 @@ position = Vector2(282, -16)
 [connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Juan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
+[connection signal="player_in_nono_object" from="OverworldObjects" to="Player" method="_on_overworld_objects_player_in_nono_object"]
+[connection signal="player_in_nono_object" from="OverworldObjects" to="HUD/ShiftTimer" method="_on_overworld_objects_player_in_nono_object"]

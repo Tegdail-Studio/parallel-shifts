@@ -19,10 +19,10 @@ signal all_tasks_completed
 ## Below this many seconds left, the timer turns red.
 @export var warning_time: float = 30.0
 
-const NORMAL_COLOR := Color(1, 1, 1, 1)
-const WARNING_COLOR := Color(0.9, 0.2, 0.15, 1)
-const WIN_COLOR := Color(0.35, 0.8, 0.3, 1)
-const FAIL_COLOR := Color(0.9, 0.2, 0.15, 1)
+const NORMAL_COLOR: Color = Color(1, 1, 1, 1)
+const WARNING_COLOR: Color = Color(0.9, 0.2, 0.15, 1)
+const WIN_COLOR: Color = Color(0.35, 0.8, 0.3, 1)
+const FAIL_COLOR: Color = Color(0.9, 0.2, 0.15, 1)
 
 @onready var time_label: Label = $TopBar/TimeLabel
 @onready var tasks_label: Label = $TopBar/TasksLabel
@@ -216,5 +216,11 @@ func _on_overworld_objects_player_in_nono_object(object: String) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	running = false
 	next_shift_button.hide()
-	_show_end_screen("Shift Failed", death_messages[object].pick_random(), FAIL_COLOR, "Retry")
+	
+	var get_text := func() -> String:
+		if GameMode.hardcore and not LevelManager.current_index < 0:
+			return "Restart Shift"
+		else :
+			return "Restart Game"
+	_show_end_screen("Shift Failed", death_messages[object].pick_random(), FAIL_COLOR, get_text.call())
 	time_up.emit()

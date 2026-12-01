@@ -24,6 +24,7 @@ const CHOICE_MIN_WIDTH := 600.0
 @onready var portrait: TextureRect = $Portrait
 @onready var choices_panel: NinePatchRect = $Choices
 @onready var choice_list: VBoxContainer = $Choices/List
+@export var voice_player: AudioStreamPlayer
 
 var _choice_texts: PackedStringArray = []
 var _selected: int = 0

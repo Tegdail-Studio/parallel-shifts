@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cohc4337km57y" path="res://assets/sprites/ss_matt.png" id="3_matt"]
 [ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="4_player"]
 [ext_resource type="Script" uid="uid://bbo2n1w1ree5o" path="res://scripts/s_main_menu_quit_button.gd" id="5_2on03"]
-[ext_resource type="Script" uid="uid://b8rid5fdhm2fr" path="res://scenes/s_hardcore_button.gd" id="5_8v2vo"]
+[ext_resource type="Script" uid="uid://b8rid5fdhm2fr" path="res://scripts/s_hardcore_button.gd" id="5_8v2vo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_matt"]
 atlas = ExtResource("3_matt")
@@ -125,19 +125,19 @@ grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="Buttons" unique_id=1678974999]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 56
-text = "Play"
-
 [node name="TutorialButton" type="Button" parent="Buttons" unique_id=1588956135]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 56
 text = "Tutorial"
+
+[node name="PlayButton" type="Button" parent="Buttons" unique_id=1678974999]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 56
+text = "Play"
 
 [node name="HardcoreButton" type="Button" parent="Buttons" unique_id=1235063623]
 custom_minimum_size = Vector2(400, 0)
