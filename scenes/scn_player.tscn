@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://b0r88gs0pjlu" path="res://assets/sprites/ss_Player.png" id="1_173x0"]
 [ext_resource type="Script" uid="uid://ekr2ejqht3sa" path="res://scripts/s_character_body_2d.gd" id="2_w3wqg"]
+[ext_resource type="AudioStream" uid="uid://ddsmgfca4h6yh" path="res://assets/sounds/sfx_death_sound_1.mp3" id="3_tsi8b"]
+[ext_resource type="AudioStream" uid="uid://bvaki4cqgxkuk" path="res://assets/sounds/sfx_death_sound_2.mp3" id="4_c43qs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3eadt"]
 atlas = ExtResource("1_173x0")
@@ -100,10 +102,17 @@ animations = [{
 radius = 6.5
 height = 16.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite", "stamina_regen_cooldown_timer")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ufgnm"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("3_tsi8b")
+stream_1/stream = ExtResource("4_c43qs")
+
+[node name="Player" type="CharacterBody2D" unique_id=1002880412 node_paths=PackedStringArray("animated_sprite", "stamina_regen_cooldown_timer", "death_sound_player")]
 script = ExtResource("2_w3wqg")
 animated_sprite = NodePath("AnimatedSprite2D")
 stamina_regen_cooldown_timer = NodePath("StaminaRegenCooldown")
+death_sound_player = NodePath("DeathSounds")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1019503168]
 texture_filter = 1
@@ -117,3 +126,8 @@ shape = SubResource("CapsuleShape2D_ufgnm")
 
 [node name="StaminaRegenCooldown" type="Timer" parent="." unique_id=522782627]
 one_shot = true
+
+[node name="DeathSounds" type="AudioStreamPlayer" parent="." unique_id=1872778096]
+process_mode = 3
+stream = SubResource("AudioStreamRandomizer_ufgnm")
+volume_db = 10.0
