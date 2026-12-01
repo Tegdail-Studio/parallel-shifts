@@ -209,11 +209,16 @@ func make_popup() -> bool:
 
 func _on_overworld_objects_player_in_nono_object(object: String) -> void:
 	const death_messages: Dictionary[String, Array] = {
-		"dirtpile" : [
+		"dirtpile": [
 			"You were snuffed like a candle.",
 			"That's got to be one of the worst things to suffacate on.",
 			"That's one way to reset your hunger.",
 			"Burried just like Pete wishes he was.",
+		],
+		"exhaustion": [
+			"You should've brought your inhaler.",
+			"It's dangerous to go alone; take this Monster.",
+			"Too bad you didn't get your OSHA mandated rest time.",
 		],
 	}
 	
@@ -222,9 +227,13 @@ func _on_overworld_objects_player_in_nono_object(object: String) -> void:
 	next_shift_button.hide()
 	
 	var get_text := func() -> String:
-		if GameMode.hardcore and not LevelManager.current_index < 0:
-			return "Restart Shift"
-		else :
+		if GameMode.hardcore and LevelManager.current_index >= 0:
 			return "Restart Game"
+		else:
+			return "Restart Shift"
 	_show_end_screen("Shift Failed", death_messages[object].pick_random(), FAIL_COLOR, get_text.call())
 	time_up.emit()
+
+
+func _on_player_died(cause_of_death: String) -> void:
+	_on_overworld_objects_player_in_nono_object(cause_of_death)

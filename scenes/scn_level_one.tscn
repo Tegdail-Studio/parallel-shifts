@@ -9,7 +9,7 @@
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="4_vcuxx"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="5_rrmy7"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="5_vcuxx"]
-[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_rrmy7"]
+[ext_resource type="PackedScene" uid="uid://dpddayq1r2ulp" path="res://scenes/scn_shift_timer.tscn" id="6_rrmy7"]
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="7_5wxwo"]
 [ext_resource type="PackedScene" uid="uid://dvh4ih1ar3p0j" path="res://scenes/scn_truck_fuel.tscn" id="10_kka8i"]
 [ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
@@ -58,11 +58,10 @@ stamina_bar = NodePath("../../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="YouAreAnIdiotSandwichKai/Player" unique_id=922969901]
 zoom = Vector2(10, 10)
-limit_enabled = false
 limit_left = -96
-limit_top = -96
-limit_right = 112
-limit_bottom = 128
+limit_top = -48
+limit_right = 128
+limit_bottom = 112
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_vertical_offset = -0.28
@@ -95,3 +94,4 @@ position = Vector2(39, 52)
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="YouAreAnIdiotSandwichKai/Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="YouAreAnIdiotSandwichKai/Player" method="_on_shift_state_shift"]
+[connection signal="died" from="YouAreAnIdiotSandwichKai/Player" to="HUD/ShiftTimer" method="_on_player_died"]

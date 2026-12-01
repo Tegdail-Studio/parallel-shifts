@@ -57,6 +57,7 @@ motion_mode = 1
 speed = 50
 sprint_speed = 80
 stamina_drain_per_second = 20.0
+shifted_stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
 stamina_bar = NodePath("../HUD/StaminaBar")
@@ -126,5 +127,6 @@ position = Vector2(-30, 95)
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
+[connection signal="died" from="Player" to="HUD/ShiftTimer" method="_on_player_died"]
 [connection signal="player_in_nono_object" from="OverworldObjects" to="Player" method="_on_overworld_objects_player_in_nono_object"]
 [connection signal="player_in_nono_object" from="OverworldObjects" to="HUD/ShiftTimer" method="_on_overworld_objects_player_in_nono_object"]

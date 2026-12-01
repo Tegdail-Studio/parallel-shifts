@@ -53,7 +53,7 @@ use_parent_material = true
 tile_map_data = PackedByteArray("AAAOAP3/AAAAAAAAAAANAP3/AAAAAAAAAAAMAP3/AAAAAAAAAAALAP3/AAAAAAAAAAAKAP3/AAAAAAAAAAAJAP3/AAAAAAAAAAAIAP3/AAAAAAAAAAAHAP3/AAAAAAAAAAAPAP3/AAABAAAAAAAJAAEAAAACAAAAAAAFAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAADAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAAAAP3/AAAAAAAAAAD///3/AAAAAAAAAAD+//3/AAAAAAAAAAD9//3/AAAAAAAAAAD8//3/AAAAAAAAAAD7//3/AAAAAAAAAAD6//3/AAAAAAAAAAD5//3/AAAAAAAAAAD4//3/AAAAAAAAAAD3//3/AAAAAAAAAAD2//3/AAAAAAAAAAD1//3/AAAAAAAAAAA=")
 tile_set = ExtResource("7_tfi5b")
 
-[node name="Player" parent="." unique_id=1002880412 instance=ExtResource("7_d2gi2")]
+[node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("7_d2gi2")]
 position = Vector2(17, -8)
 motion_mode = 1
 speed = 50
@@ -61,14 +61,14 @@ sprint_speed = 80
 stamina_drain_per_second = 20.0
 stamina_regen_per_second = 10.0
 stamina_regen_cooldown = 1.0
+stamina_bar = NodePath("../HUD/StaminaBar")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2067087249]
 zoom = Vector2(10, 10)
-limit_enabled = false
-limit_left = -96
+limit_left = 0
 limit_top = -96
-limit_right = 112
-limit_bottom = 128
+limit_right = 272
+limit_bottom = 48
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_vertical_offset = -0.28
@@ -115,5 +115,6 @@ position = Vector2(104, -17)
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Matt" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="OverworldObjects" method="_on_shift_state_shift"]
+[connection signal="died" from="Player" to="HUD/ShiftTimer" method="_on_player_died"]
 [connection signal="player_in_nono_object" from="OverworldObjects" to="Player" method="_on_overworld_objects_player_in_nono_object"]
 [connection signal="player_in_nono_object" from="OverworldObjects" to="HUD/ShiftTimer" method="_on_overworld_objects_player_in_nono_object"]
