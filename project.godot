@@ -15,7 +15,7 @@ run/main_scene="res://scenes/scn_main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/stretch_mode=4
 boot_splash/image="uid://d0bdgu0lh7ygg"
-config/icon="res://icon.svg"
+config/icon="uid://bu6w6m2ta6d05"
 boot_splash/minimum_display_time=1500
 
 [autoload]
