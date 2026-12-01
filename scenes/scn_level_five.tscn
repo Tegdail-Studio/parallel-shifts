@@ -6,11 +6,11 @@
 [ext_resource type="TileSet" uid="uid://daiq2mpci8ibf" path="res://assets/tilesets/ts_floor.tres" id="4_e07m5"]
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_3k7g0"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_8pit1"]
-[ext_resource type="Texture2D" uid="uid://x7o73owb2hnn" path="res://assets/sprites/ss_pipes.png" id="7_05xa2"]
+[ext_resource type="TileSet" uid="uid://csn1pgsf7jno1" path="res://assets/tilesets/ts_pipes.tres" id="7_r7pmd"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="8_pk5sd"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="9_0ri5o"]
 [ext_resource type="Script" uid="uid://cm3ajm7w3quqf" path="res://scripts/utility/s_show_on_start.gd" id="10_bs3dc"]
-[ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="11_wi2ov"]
+[ext_resource type="PackedScene" uid="uid://dpddayq1r2ulp" path="res://scenes/scn_shift_timer.tscn" id="11_wi2ov"]
 [ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="12_cl4xe"]
 [ext_resource type="PackedScene" uid="uid://cvdmya4wxuh76" path="res://scenes/scn_matt.tscn" id="13_434wl"]
 [ext_resource type="PackedScene" uid="uid://bcblbx7wall01" path="res://scenes/scn_cable_box.tscn" id="14_h6ppn"]
@@ -24,19 +24,6 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hpg3q"]
 shader = ExtResource("2_2nn44")
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_slq85"]
-texture = ExtResource("7_05xa2")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_m0imb"]
-sources/0 = SubResource("TileSetAtlasSource_slq85")
 
 [node name="Level Template" type="Node2D" unique_id=494241954]
 
@@ -64,7 +51,8 @@ tile_set = ExtResource("6_8pit1")
 
 [node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=1197814109]
 texture_filter = 1
-tile_set = SubResource("TileSet_m0imb")
+use_parent_material = true
+tile_set = ExtResource("7_r7pmd")
 
 [node name="Player" parent="." unique_id=1002880412 instance=ExtResource("8_pk5sd")]
 position = Vector2(8, -8)

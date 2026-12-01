@@ -145,7 +145,7 @@ func _fail() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	running = false
 	next_shift_button.hide()
-	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, "Retry")
+	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, "Restart")
 	time_up.emit()
 
 
