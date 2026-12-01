@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://dh1nskfybdwmf" path="res://scripts/s_restart_button.gd" id="3_uqpf6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g76b"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
 bg_color = Color(0.078431375, 0.078431375, 0.101960786, 0.8509804)
 
 [sub_resource type="Theme" id="Theme_nx1nl"]
