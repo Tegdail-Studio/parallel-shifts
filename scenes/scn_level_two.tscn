@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://wos0xrmj3obo"]
+[gd_scene format=4 uid="uid://wos0xrmj3obo"]
 
 [ext_resource type="Script" uid="uid://db72asroqvn51" path="res://scripts/s_shift_state.gd" id="1_0rhpd"]
 [ext_resource type="PackedScene" uid="uid://ba81lvddaf6de" path="res://scenes/scn_player.tscn" id="1_vgddl"]
@@ -11,10 +11,24 @@
 [ext_resource type="TileSet" uid="uid://bmntm4tqnwmx8" path="res://assets/tilesets/ts_walls.tres" id="5_guldt"]
 [ext_resource type="TileSet" uid="uid://dlpgjbp4n8jbm" path="res://assets/tilesets/ts_objects.tres" id="6_nr8se"]
 [ext_resource type="PackedScene" path="res://scenes/scn_shift_timer.tscn" id="6_vx54p"]
+[ext_resource type="Texture2D" uid="uid://x7o73owb2hnn" path="res://assets/sprites/ss_pipes.png" id="7_vx54p"]
 [ext_resource type="PackedScene" uid="uid://6k775qeykwhw" path="res://scenes/scn_pause_menu.tscn" id="pause_menu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_guldt"]
 shader = ExtResource("2_7pu8f")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_guldt"]
+texture = ExtResource("7_vx54p")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_nr8se"]
+sources/0 = SubResource("TileSetAtlasSource_guldt")
 
 [node name="Level Two" type="Node2D" unique_id=761831876]
 
@@ -28,6 +42,7 @@ script = ExtResource("3_1w1as")
 [node name="FloorTiles" type="TileMapLayer" parent="World" unique_id=1939025236]
 texture_filter = 1
 use_parent_material = true
+tile_map_data = PackedByteArray("AAD8//z/AQAAAAAAAAD9//z/AQABAAAAAAD+//z/AQABAAAAAAD///z/AQABAAAAAAAAAPz/AQABAAAAAAABAPz/AQABAAAAAAACAPz/AQABAAAAAAADAPz/AQABAAAAAAAEAPz/AQACAAAAAAAEAAAAAQACAAEAAAADAAEAAQABAAMAAAACAAEAAQABAAMAAAABAAEAAQABAAMAAAAAAAEAAQABAAMAAAD//wEAAQABAAMAAAD+/wEAAQABAAMAAAD9/wEAAQABAAMAAAAEAAEAAQACAAMAAAD8/wEAAQAAAAMAAAD8//3/AQAAAAEAAAD8//7/AQAAAAEAAAD8////AQAAAAIAAAD8/wAAAQAAAAIAAAAEAP7/AQACAAEAAAAEAP3/AQACAAIAAAAEAP//AQACAAEAAAD+//3/AQADAAMAAAD9//7/AQADAAEAAAD+//7/AQABAAIAAAD///7/AQADAAIAAAD///3/AQADAAMAAAAAAP7/AQABAAIAAAAAAP3/AQADAAIAAAABAP3/AQABAAEAAAACAP3/AQADAAEAAAACAP7/AQABAAIAAAACAP//AQADAAMAAAADAP//AQABAAIAAAADAAAAAQADAAAAAAADAP7/AQADAAMAAAADAP3/AQABAAIAAAABAP7/AQADAAMAAAABAP//AQADAAIAAAABAAAAAQADAAIAAAACAAAAAQADAAAAAAAAAAAAAQABAAIAAAD//wAAAQADAAIAAAD+/wAAAQADAAIAAAD9////AQADAAAAAAD9/wAAAQADAAAAAAD+////AQADAAMAAAAAAP//AQADAAAAAAD/////AQADAAEAAAD9//3/AQABAAEAAAA=")
 tile_set = ExtResource("4_vx54p")
 
 [node name="WallTiles" type="TileMapLayer" parent="World" unique_id=2133601123]
@@ -39,6 +54,11 @@ tile_set = ExtResource("5_guldt")
 texture_filter = 1
 use_parent_material = true
 tile_set = ExtResource("6_nr8se")
+
+[node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=950143171]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD+//3/AAABAAAAAAD9//3/AAAAAAAAAAADAP7/AAAAAAAAAAACAP7/AAAAAAAAAAAEAP7/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_nr8se")
 
 [node name="Player" parent="." unique_id=1002880412 node_paths=PackedStringArray("stamina_bar") instance=ExtResource("1_vgddl")]
 position = Vector2(8, -8)
@@ -58,6 +78,7 @@ limit_right = 112
 limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.28
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2075716436]
 
@@ -78,10 +99,10 @@ shift_duration = 20.0
 [node name="Tasks" type="Node" parent="." unique_id=1878994734]
 
 [node name="Alan" parent="Tasks" unique_id=1803873016 instance=ExtResource("3_ox5ts")]
-position = Vector2(63, 27)
+position = Vector2(24, -30)
 
 [node name="Alan2" parent="Tasks" unique_id=269206754 instance=ExtResource("3_ox5ts")]
-position = Vector2(-53, -34)
+position = Vector2(-39, -32)
 
 [connection signal="shift" from="ShiftState" to="World" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]

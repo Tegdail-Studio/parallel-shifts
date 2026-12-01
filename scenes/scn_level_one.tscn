@@ -39,7 +39,7 @@ tile_set = ExtResource("4_vcuxx")
 [node name="ObjectTiles" type="TileMapLayer" parent="World" unique_id=1224227492]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AAD//wMAAQADAAMAAAACAAIAAQAGAAMAAAD9/wIAAQABAAIAAAAFAAUAAQABAAIAAAA=")
+tile_map_data = PackedByteArray("AAD//wMAAQADAAMAAAACAAIAAQAGAAMAAAD9/wIAAQAFAAEAAAAFAAUAAQABAAIAAAAGAAEAAQAFAAEAAAAAAAIAAQAFAAAAAAD7/wUAAQACAAEAAAAEAAAAAQACAAEAAAD//wAAAQABAAIAAAACAAUAAQAFAAAAAAA=")
 tile_set = ExtResource("5_rrmy7")
 
 [node name="YouAreAnIdiotSandwichKai" type="Node" parent="." unique_id=1956030705]
@@ -65,6 +65,7 @@ limit_right = 112
 limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.28
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=728021086]
 

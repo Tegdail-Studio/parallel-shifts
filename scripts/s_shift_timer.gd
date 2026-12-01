@@ -119,14 +119,26 @@ func _win() -> void:
 	_won = true
 	time_label.add_theme_color_override("font_color", WIN_COLOR)
 	tasks_label.add_theme_color_override("font_color", WIN_COLOR)
+	LevelManager.record_shift_time(shift_duration - time_left)
 	if LevelManager.has_next_level():
 		next_shift_button.show()
 		_show_end_screen("Shift Complete", "Every task got done. Nice work.", WIN_COLOR, "Main Menu")
 		next_shift_button.grab_focus()
 	else:
 		next_shift_button.hide()
-		_show_end_screen("All Shifts Complete", "That was the last shift. Great work!", WIN_COLOR, "Main Menu")
+		_show_end_screen("All Shifts Complete", _run_summary(), WIN_COLOR, "Main Menu")
 	all_tasks_completed.emit()
+
+
+## Time taken on each shift this run, then the total.
+func _run_summary() -> String:
+	var lines: PackedStringArray = ["That was the last shift. Great work!", ""]
+	var indices := LevelManager.shift_times.keys()
+	indices.sort()
+	for index in indices:
+		lines.append("Shift %d: %s" % [index + 1, LevelManager.format_time(LevelManager.shift_times[index])])
+	lines.append("Total: %s" % LevelManager.format_time(LevelManager.total_shift_time()))
+	return "\n".join(lines)
 
 
 func _fail() -> void:
@@ -158,8 +170,11 @@ func _on_end_button_pressed() -> void:
 		await make_popup()
 		if was_confirmed:
 			LevelManager.go_to_main_menu()
-	else:
+	elif LevelManager.current_index < 0:
+		# Tutorial / test scenes aren't part of the run, so just reload them.
 		LevelManager.restart_level()
+	else:
+		LevelManager.restart_game()
 
 
 func _on_confirmation_dialog_confirmed() -> void:

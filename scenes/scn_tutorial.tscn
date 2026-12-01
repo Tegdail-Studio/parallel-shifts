@@ -70,6 +70,7 @@ limit_right = 112
 limit_bottom = 128
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.28
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1129619635]
 
