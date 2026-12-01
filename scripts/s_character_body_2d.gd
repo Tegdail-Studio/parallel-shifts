@@ -35,6 +35,7 @@ var fueling_at: Node2D = null
 @export var animated_sprite: AnimatedSprite2D
 @export var stamina_bar: Label
 @export var stamina_regen_cooldown_timer: Timer
+@export var death_sound_player: AudioStreamPlayer
 
 var stamina_bar_original_text: String
 var stamina: float = 100.0
@@ -178,3 +179,4 @@ func _find_interact_target() -> Node2D:
 
 func _on_overworld_objects_player_in_nono_object(_object: String) -> void:
 	rotation_degrees = 90
+	death_sound_player.play()

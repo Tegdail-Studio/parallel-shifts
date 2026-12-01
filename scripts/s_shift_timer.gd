@@ -148,7 +148,7 @@ func _fail() -> void:
 	
 	var reset_text := func() -> String:
 		if GameMode.hardcore:
-			return "Restart"
+			return "Restart Game"
 		else:
 			return "Restart Shift"
 	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, reset_text.call())

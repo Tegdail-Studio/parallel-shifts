@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ldo3smnckcip" path="res://scripts/s_pause_menu.gd" id="1_pause"]
 [ext_resource type="FontFile" uid="uid://bi24bylmogpfa" path="res://assets/fonts/PixelifySans-Regular.ttf" id="2_font"]
+[ext_resource type="Script" uid="uid://dh1nskfybdwmf" path="res://scenes/s_restart_button.gd" id="3_uqpf6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g76b"]
 bg_color = Color(0.078431375, 0.078431375, 0.101960786, 0.8509804)
@@ -79,6 +80,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
 text = "Restart Shift"
+script = ExtResource("3_uqpf6")
 
 [node name="MainMenuButton" type="Button" parent="Overlay/Content/Buttons" unique_id=238461102]
 custom_minimum_size = Vector2(320, 0)

@@ -1,3 +1,3 @@
 extends Node
 
-var hardcore: bool = false
+var hardcore: bool = true
