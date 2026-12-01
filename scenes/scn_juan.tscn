@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://cmh6f3olijcyq" path="res://scripts/s_juan.gd" id="1_juan"]
 [ext_resource type="Texture2D" uid="uid://ceuail8kxvbm8" path="res://assets/sprites/ss_juan.png" id="2_sheet"]
 [ext_resource type="PackedScene" uid="uid://c7dlgbox2m4kq" path="res://scenes/scn_activity_bubble.tscn" id="4_bubble"]
+[ext_resource type="Texture2D" uid="uid://b1ek4ykywnwgn" path="res://assets/sprites/ss_juanConversation.png" id="5_portrait"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_portrait"]
+atlas = ExtResource("5_portrait")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a4b8q"]
 radius = 6.5
@@ -76,6 +81,7 @@ animations = [{
 script = ExtResource("1_juan")
 animated_sprite = NodePath("AnimatedSprite2D")
 activity_bubble = NodePath("ActivityBubble")
+conversation_portrait = SubResource("AtlasTexture_portrait")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=82700682]
 shape = SubResource("CapsuleShape2D_a4b8q")

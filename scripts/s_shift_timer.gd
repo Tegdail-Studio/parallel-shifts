@@ -18,6 +18,9 @@ signal all_tasks_completed
 @export var shift_duration: float = 60.0
 ## Below this many seconds left, the timer turns red.
 @export var warning_time: float = 30.0
+## When off, there's no countdown: the clock is hidden and the shift can't run out of time
+## (used by the tutorial). The task percentage and win screen still work.
+@export var timed: bool = true
 
 const NORMAL_COLOR := Color(1, 1, 1, 1)
 const WARNING_COLOR := Color(0.9, 0.2, 0.15, 1)
@@ -50,6 +53,7 @@ func _ready() -> void:
 	end_screen.hide()
 	end_button.pressed.connect(_on_end_button_pressed)
 	next_shift_button.pressed.connect(_next_shift)
+	time_label.visible = timed
 	_update_label()
 	# Tasks further down the tree aren't in their group until their own _ready runs.
 	_connect_tasks.call_deferred()
@@ -65,7 +69,7 @@ func _process(delta: float) -> void:
 	if _win_pending and not DialogueUI.visible:
 		_win_pending = false
 		_win()
-	if not running or get_tree().paused:
+	if not running or not timed or get_tree().paused:
 		return
 	time_left = maxf(time_left - delta, 0.0)
 	_update_label()
