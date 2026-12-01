@@ -4,7 +4,6 @@ extends Area2D
 @export var collider: CollisionObject2D
 @export var sprite: Sprite2D
 
-signal player_in_nono_object
 
 func shift() -> void:
 	if shift_state == null: shift_state = get_parent()
@@ -17,5 +16,5 @@ func shift() -> void:
 		sprite.show()
 		print(get_overlapping_bodies())
 		if overlaps_body(shift_state.player):
-			player_in_nono_object.emit()
+			shift_state.player_in_nono_object.emit("dirtpile")
 			print("peenar")

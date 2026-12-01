@@ -174,3 +174,7 @@ func _find_interact_target() -> Node2D:
 		best = npc
 		best_dist = dist
 	return best
+
+
+func _on_overworld_objects_player_in_nono_object(_object: String) -> void:
+	rotation_degrees = 90

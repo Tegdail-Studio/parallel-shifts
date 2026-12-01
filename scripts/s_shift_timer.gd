@@ -180,3 +180,20 @@ func make_popup() -> bool:
 		return true
 	else:
 		return false
+
+
+func _on_overworld_objects_player_in_nono_object(object: String) -> void:
+	const death_messages: Dictionary[String, Array] = {
+		"dirtpile" : [
+			"You were snuffed like a candle.",
+			"That's got to be one of the worst things to suffacate on.",
+			"That's one way to reset your hunger.",
+			"Burried just like Pete wishes he was.",
+		],
+	}
+	
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	running = false
+	next_shift_button.hide()
+	_show_end_screen("Shift Failed", death_messages[object].pick_random(), FAIL_COLOR, "Retry")
+	time_up.emit()
