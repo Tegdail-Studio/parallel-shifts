@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/m_menu_theme.mp3-7bf2a9ce78ef5c0492f1d085ee7b
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

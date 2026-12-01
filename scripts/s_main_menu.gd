@@ -6,17 +6,28 @@ extends Control
 @export var title_label: Label
 @export var play_button: Button
 @export var tutorial_button: Button
+@export var music_player: AudioStreamPlayer
 
 func _ready() -> void:
 	title_label.text = ProjectSettings.get_setting("application/config/name", "Parallel Shifts")
-	play_button.pressed.connect(LevelManager.restart_game)
-	tutorial_button.pressed.connect(LevelManager.go_to_tutorial)
+	play_button.pressed.connect(play)
+	tutorial_button.pressed.connect(tutorial)
 	tutorial_button.grab_focus()
 	_set_background_audio(false)
 
 
 func _exit_tree() -> void:
 	_set_background_audio(true)
+
+
+func play() -> void:
+	MusicPlayer.song_progression = music_player.get_playback_position()
+	LevelManager.restart_game()
+
+
+func tutorial() -> void:
+	MusicPlayer.song_progression = music_player.get_playback_position()
+	LevelManager.go_to_tutorial()
 
 
 ## The music and ambient noises are autoloads, so they'd keep playing here. Silence them
