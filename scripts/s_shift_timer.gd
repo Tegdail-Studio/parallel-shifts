@@ -145,7 +145,13 @@ func _fail() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	running = false
 	next_shift_button.hide()
-	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, "Restart")
+	
+	var reset_text := func() -> String:
+		if GameMode.hardcore:
+			return "Restart"
+		else:
+			return "Restart Shift"
+	_show_end_screen("Shift Failed", "You ran out of time.", FAIL_COLOR, reset_text.call())
 	time_up.emit()
 
 
@@ -170,7 +176,7 @@ func _on_end_button_pressed() -> void:
 		await make_popup()
 		if was_confirmed:
 			LevelManager.go_to_main_menu()
-	elif LevelManager.current_index < 0:
+	elif LevelManager.current_index < 0 or GameMode.hardcore == false:
 		# Tutorial / test scenes aren't part of the run, so just reload them.
 		LevelManager.restart_level()
 	else:

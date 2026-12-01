@@ -21,6 +21,7 @@ DialogueUI="*res://scenes/scn_dialogue_ui.tscn"
 LevelManager="*res://scripts/s_level_manager.gd"
 MusicPlayer="*res://scripts/s_music_player.gd"
 AmbientSounds="*res://scripts/s_ambient_sounds.gd"
+GameMode="*uid://bn2kur0tclleb"
 
 [display]
 
