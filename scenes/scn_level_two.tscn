@@ -44,6 +44,7 @@ tile_set = ExtResource("6_nr8se")
 
 [node name="PipeTiles" type="TileMapLayer" parent="World" unique_id=950143171]
 texture_filter = 1
+use_parent_material = true
 tile_map_data = PackedByteArray("AAD+//3/AAABAAAAAAD9//3/AAAAAAAAAAADAP7/AAAAAAAAAAACAP7/AAAAAAAAAAAEAP7/AAABAAAAAAA=")
 tile_set = ExtResource("7_vx54p")
 
@@ -95,3 +96,4 @@ position = Vector2(-39, -32)
 [connection signal="shift" from="ShiftState" to="Player" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan" method="_on_shift_state_shift"]
 [connection signal="shift" from="ShiftState" to="Tasks/Alan2" method="_on_shift_state_shift"]
+[connection signal="died" from="Player" to="HUD/ShiftTimer" method="_on_player_died"]

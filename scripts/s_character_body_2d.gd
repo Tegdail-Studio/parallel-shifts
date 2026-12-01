@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var sprint_speed: int
 @export var max_stamina: float = 100.0
 @export var stamina_drain_per_second: float
+@export var shifted_stamina_drain_per_second: float
 @export var stamina_regen_per_second: float
 @export var stamina_regen_cooldown: float
 
@@ -44,6 +45,10 @@ var _walk_player := AudioStreamPlayer.new()
 var _run_player := AudioStreamPlayer.new()
 var _interact_key := Sprite2D.new()
 
+var shifted: bool
+
+signal died(cause_of_death: String)
+
 func _ready() -> void:
 	_interact_key.texture = interact_key_texture
 	_interact_key.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -79,12 +84,17 @@ func _physics_process(delta: float) -> void:
 	elif input_vector.x > 0:
 		animated_sprite.scale.x = abs(animated_sprite.scale.x)
 	
+	if stamina <= 0:
+		died.emit("exhaustion")
+		_on_overworld_objects_player_in_nono_object("exhaustion")
+	
 	var current_speed := speed
 	var running := false
-	if Input.is_action_pressed("sprint") and stamina > 0 and input_vector != Vector2.ZERO:
-		running = true
-		current_speed = sprint_speed
-		stamina = stamina - stamina_drain_per_second * delta
+	if ((Input.is_action_pressed("sprint") and input_vector != Vector2.ZERO) or shifted) and stamina > 0:
+		if Input.is_action_pressed("sprint") and input_vector != Vector2.ZERO:
+			running = true
+			current_speed = sprint_speed
+		stamina = stamina - (stamina_drain_per_second + shifted_stamina_drain_per_second) * delta
 		stamina_regen_cooldown_timer.start(stamina_regen_cooldown)
 		
 		animated_sprite.animation = "running"
@@ -141,8 +151,9 @@ func is_movement_locked() -> bool:
 	return talking_to != null or fueling_at != null
 
 
-func _on_shift_state_shift(texture: ShaderMaterial, _is_shifted: bool) -> void:
+func _on_shift_state_shift(texture: ShaderMaterial, is_shifted: bool) -> void:
 	material = texture
+	shifted = is_shifted
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
