@@ -8,7 +8,7 @@ extends Control
 @export var tutorial_button: Button
 
 func _ready() -> void:
-	title_label.text = ProjectSettings.get_setting("application/config/name", "Game Off 2026")
+	title_label.text = ProjectSettings.get_setting("application/config/name", "Parallel Shifts")
 	play_button.pressed.connect(LevelManager.restart_game)
 	tutorial_button.pressed.connect(LevelManager.go_to_tutorial)
 	tutorial_button.grab_focus()

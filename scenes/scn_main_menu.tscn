@@ -91,7 +91,7 @@ theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 1)
 theme_override_constants/outline_size = 24
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 180
-text = "Game Off 2026"
+text = "Parallel Shifts"
 horizontal_alignment = 1
 vertical_alignment = 1
 
