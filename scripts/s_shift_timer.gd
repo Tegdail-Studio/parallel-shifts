@@ -216,7 +216,9 @@ func _on_overworld_objects_player_in_nono_object(object: String) -> void:
 			"Burried just like Pete wishes he was.",
 		],
 		"exhaustion": [
-			"you sucked too much cock",
+			"You should've brought your inhaler.",
+			"It's dangerous to go alone; take this Monster.",
+			"Too bad you didn't get your OSHA mandated rest time.",
 		],
 	}
 	
